@@ -131,7 +131,13 @@ function tcRenderBottleList() {
     row.appendChild(tcField(`병당 가격 (${tcState.currency})`, "number", b.price, (v) => (b.price = parseFloat(v) || 0)));
     row.appendChild(tcField("용량(ml)", "number", b.volume, (v) => (b.volume = parseFloat(v) || 0)));
     row.appendChild(tcField("도수(%)", "number", b.abv, (v) => (b.abv = parseFloat(v) || 0)));
-    row.appendChild(tcField("수량", "number", b.qty, (v) => (b.qty = parseInt(v) || 0)));
+    const qtyField = tcField("수량", "number", b.qty, (v) => (b.qty = Math.max(0, parseInt(v) || 0)));
+    const qtyInput = qtyField.querySelector("input");
+    // 병 수는 1병 단위. 직접 입력한 소수·음수는 입력을 마치면 정수로 바꿔 보여준다.
+    qtyInput.step = "1";
+    qtyInput.inputMode = "numeric";
+    qtyInput.addEventListener("change", () => (qtyInput.value = b.qty));
+    row.appendChild(qtyField);
 
     const delBtn = document.createElement("button");
     delBtn.type = "button";
