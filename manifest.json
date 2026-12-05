@@ -62,21 +62,6 @@
   },
   {
     "region": "린커우",
-    "name": "목주주장",
-    "file": "images/린커우_목주주장.png",
-    "links": [
-      {
-        "label": "지도",
-        "url": "https://maps.app.goo.gl/cHkiWuqDdc92qbkF8"
-      },
-      {
-        "label": "INSTAGRAM",
-        "url": "https://www.instagram.com/mujo_1193?fqnt=anVlNjNnd3hldnU3"
-      }
-    ]
-  },
-  {
-    "region": "린커우",
     "name": "조조위스키",
     "file": "images/린커우_조조위스키.jpg",
     "links": [
@@ -201,6 +186,25 @@
       }
     ],
     "note": "온라인결제 가능, 분할결제 가능, 유니온페이 안됨"
+  },
+  {
+    "region": "타오위안",
+    "name": "목주주장",
+    "file": "images/타오위안_목주주장.png",
+    "links": [
+      {
+        "label": "LINE",
+        "url": "https://line.me/R/ti/p/@425eljvp"
+      },
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/cHkiWuqDdc92qbkF8"
+      },
+      {
+        "label": "INSTAGRAM",
+        "url": "https://www.instagram.com/mujo_1193?fqnt=anVlNjNnd3hldnU3"
+      }
+    ]
   },
   {
     "region": "타오위안",
