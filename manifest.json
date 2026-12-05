@@ -62,6 +62,21 @@
   },
   {
     "region": "린커우",
+    "name": "목주주장",
+    "file": "images/린커우_목주주장.png",
+    "links": [
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/cHkiWuqDdc92qbkF8"
+      },
+      {
+        "label": "INSTAGRAM",
+        "url": "https://www.instagram.com/mujo_1193?fqnt=anVlNjNnd3hldnU3"
+      }
+    ]
+  },
+  {
+    "region": "린커우",
     "name": "조조위스키",
     "file": "images/린커우_조조위스키.jpg",
     "links": [

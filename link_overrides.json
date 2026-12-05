@@ -226,5 +226,11 @@
       {"label": "홈페이지", "url": "https://kuvawhisky.evershop.com.tw/products/"},
       {"label": "FACEBOOK", "url": "https://www.facebook.com/kuvawhisky/"}
     ]
+  },
+  "images/린커우_목주주장.png": {
+    "links": [
+      {"label": "지도", "url": "https://maps.app.goo.gl/cHkiWuqDdc92qbkF8"},
+      {"label": "INSTAGRAM", "url": "https://www.instagram.com/mujo_1193?fqnt=anVlNjNnd3hldnU3"}
+    ]
   }
 }
