@@ -46,18 +46,23 @@ function renderTabs() {
   }
 }
 
+// 띄어쓰기와 '결재/결제' 표기 차이를 없애고 비교한다
+function normalizeSearch(text) {
+  return text.toLowerCase().replace(/\s/g, "").replaceAll("결재", "결제");
+}
+
 function renderGrid() {
   const filtered = items.filter((i) => {
     const matchRegion = activeRegion === "전체" || i.region === activeRegion;
-    const matchQuery =
-      !searchQuery ||
-      i.name.toLowerCase().includes(searchQuery) ||
-      i.region.toLowerCase().includes(searchQuery);
+    // 이름·지역·비고에서 찾는다. 여러 단어는 모두 포함해야 한다.
+    const target = normalizeSearch([i.name, i.region, i.note || ""].join(" "));
+    const matchQuery = searchQuery.split(/\s+/).every((word) => target.includes(normalizeSearch(word)));
     return matchRegion && matchQuery;
   });
 
   gridEl.innerHTML = "";
   emptyEl.hidden = filtered.length > 0;
+  emptyEl.textContent = searchQuery ? "검색 결과가 없습니다." : "해당 지역에 등록된 QR코드가 없습니다.";
 
   for (const item of filtered) {
     const card = document.createElement("div");
