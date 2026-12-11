@@ -233,5 +233,12 @@
       {"label": "지도", "url": "https://maps.app.goo.gl/cHkiWuqDdc92qbkF8"},
       {"label": "INSTAGRAM", "url": "https://www.instagram.com/mujo_1193?fqnt=anVlNjNnd3hldnU3"}
     ]
+  },
+  "images/타이베이_주다다양주.png": {
+    "links": [
+      {"label": "LINE", "url": "https://line.me/R/ti/p/@jddws"},
+      {"label": "지도", "url": "https://maps.app.goo.gl/SUxKJdzVuPAFa1kVA"},
+      {"label": "홈페이지", "url": "https://alotofspirits.com.tw/"}
+    ]
   }
 }
