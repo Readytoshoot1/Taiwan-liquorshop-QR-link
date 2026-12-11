@@ -174,8 +174,8 @@
         "url": "https://maps.app.goo.gl/zFae8becS2AEdS5u7"
       },
       {
-        "label": "안주남리뷰 (2606)",
-        "url": "https://youtu.be/fYUeho5Bj7o?si=GzW2-sYJJopZHgL3"
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/piBceVXKO0k?si=qhD3ZoKrFpmbz1v4"
       },
       {
         "label": "홈페이지",
@@ -387,8 +387,8 @@
         "url": "https://maps.app.goo.gl/eHntnnx7CJCqw4sBA"
       },
       {
-        "label": "안주남리뷰 (2610)",
-        "url": "https://youtu.be/o-EB7LvFqMc?si=BxKNiefvyWo4IP6N"
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/tVu_7QTqCzA?si=aXrXRR6Dr7AEHmVM"
       }
     ]
   },
@@ -614,12 +614,27 @@
         "url": "https://line.me/ti/p/LwzV0JldDk"
       },
       {
-        "label": "안주남리뷰 (2610)",
-        "url": "https://youtu.be/6vcyk8cbPdk?si=KFWd6gl_2AtfyTnG"
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/KsSa5kt-z60?si=eibWm4cYn0zgE9F0"
       },
       {
         "label": "지도",
         "url": "https://maps.app.goo.gl/pvb1sU8Ffrtnc9kDA"
+      }
+    ]
+  },
+  {
+    "region": "타이중",
+    "name": "노주수구",
+    "file": "images/타이중_노주수구.png",
+    "links": [
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/Mo6oaaotx1Kn5bKd9"
+      },
+      {
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/qRg5p4StJuQ?si=3mMePow_acN2rmuv"
       }
     ]
   },
@@ -635,6 +650,14 @@
       {
         "label": "LINE",
         "url": "https://lin.ee/R6A9KoL"
+      },
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/Xkr1N9eVrqFVagmS9"
+      },
+      {
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/zBvT0TC3e-0?si=bjQOjGDDXLojX0QU"
       }
     ]
   },
@@ -663,8 +686,8 @@
         "url": "https://line.me/ti/p/aVE-prN091"
       },
       {
-        "label": "안주남리뷰 (2610)",
-        "url": "https://youtu.be/VUDF42EkpFM?si=u7hECAMcrNBLwnGO"
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/r1APwqOsWYg?si=1KzWmqx6269a26-9"
       },
       {
         "label": "지도",
@@ -682,8 +705,8 @@
         "url": "https://line.me/ti/p/3osXxo2tnN"
       },
       {
-        "label": "안주남리뷰 (2610)",
-        "url": "https://youtu.be/dDAE5_EKwgs?si=mobh7dEazLxHdd3j"
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/fIZMqG_i4b4?si=nx9c2oM1MmqqDzES"
       },
       {
         "label": "지도",
@@ -699,6 +722,14 @@
       {
         "label": "LINE",
         "url": "https://line.me/ti/p/YOLEUw_2Qa"
+      },
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/AwGFrhgbWLP8i6h27"
+      },
+      {
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/eRxG9DEwAto?si=sdsuD0QRSwoFD9Qi"
       }
     ]
   },
