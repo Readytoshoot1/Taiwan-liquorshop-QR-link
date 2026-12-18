@@ -212,24 +212,33 @@ function tcCalcTaiwan(productTotal, shipping, bottles) {
 // 과세가격 1만 엔 이하면 관세·소비세는 면제되고 주세는 부과된다 (일본 세관 안내).
 const TC_JP_EXEMPT_JPY = 10000;
 
+// 일본 세관 방식의 절사: 과세가격·소비세 과세표준은 1,000엔 미만, 각 세액은 100엔 미만 버린다.
+// DHL 일본 수입 대행 수수료(Duty Tax Processing): 비계약 고객은 2,200엔(세금 포함)과 납부세액 2% 중 큰 금액.
+// 실제 청구서(주세 700 + 소비세 6,000 + 지방소비세 1,600 = 8,300엔, 수수료 2,200엔)와 맞춰 검증함.
+const TC_JP_DHL_MIN_JPY = 2200;
+const tcFloorTo = (n, unit) => Math.floor(n / unit + 1e-9) * unit;
+
 function tcCalcJapan(productTotal, shipping, bottles) {
   const jpyRate = tcCrossRate(tcState.currency, "JPY");
   const cifJpy = (productTotal + shipping) * jpyRate;
   const base = productTotal * jpyRate * 0.6;
-  let liquorTax = 0;
+  let rawLiquorTax = 0;
   const items = bottles.map((b) => {
     const volL = (b.volume || 0) / 1000;
     const abv = b.abv || 0;
     const perL = abv <= 37 ? 370 : 370 + (abv - 37) * 10;
     const t = perL * volL * (b.qty || 0);
-    liquorTax += t;
+    rawLiquorTax += t;
     return { label: b.label || "(이름 없음)", tax: t };
   });
+  const liquorTax = tcFloorTo(rawLiquorTax, 100);
   const exempt = base > 0 && base <= TC_JP_EXEMPT_JPY + 1e-6;
-  const consumptionTax = exempt ? 0 : (base + liquorTax) * 0.1;
-  const taxSub = liquorTax + consumptionTax;
+  const taxable = tcFloorTo(tcFloorTo(base, 1000) + liquorTax, 1000);
+  const consumptionTax = exempt ? 0 : tcFloorTo(taxable * 0.078, 100);
+  const localTax = exempt ? 0 : tcFloorTo((consumptionTax * 22) / 78, 100);
+  const taxSub = liquorTax + consumptionTax + localTax;
   const totalVolumeL = bottles.reduce((s, b) => s + ((b.volume || 0) / 1000) * (b.qty || 0), 0);
-  const dhlFee = Math.max(1100, taxSub * 0.02);
+  const dhlFee = Math.max(TC_JP_DHL_MIN_JPY, taxSub * 0.02);
   const isFormal = base > 200000;
   const flags = [];
   if (exempt) flags.push({ level: "green", text: "소액면세: 소비세 면제 (주세는 부과)" });
@@ -237,12 +246,16 @@ function tcCalcJapan(productTotal, shipping, bottles) {
   const baseText = `과세가격 ¥${tcFormat(base)} (상품가×60%, 배송비 제외)`;
   const clearance = isFormal
     ? { type: "formal", label: "정식통관", note: `${baseText} · 20만 엔 초과 — 일반 정식 수입신고 대상` }
-    : { type: "simple", label: "간이통관", note: `${baseText} · 20만 엔 이하 — 간이신고 · 소액면세 기준 1만 엔 이하` };
+    : { type: "simple", label: "간이통관", note: `${baseText} · 20만 엔 이하 — 간이신고 · 소액면세 기준 1만 엔 이하 · 세액 100엔 미만 절사` };
   return {
     currency: "JPY",
     cif: cifJpy,
     items,
-    lines: [["주세", liquorTax], [exempt ? "소비세(면제)" : "소비세(10%)", consumptionTax]],
+    lines: [
+      ["주세(100엔 미만 절사)", liquorTax],
+      [exempt ? "소비세(면제)" : "소비세(국세 7.8%)", consumptionTax],
+      [exempt ? "지방소비세(면제)" : "지방소비세(2.2%)", localTax],
+    ],
     taxSub,
     dhlFee,
     flags,
