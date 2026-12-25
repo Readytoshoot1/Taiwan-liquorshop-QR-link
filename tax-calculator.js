@@ -410,6 +410,18 @@ function tcDetailLine(label, value) {
   return line;
 }
 
+// 소수 값들을 정수로 바꾸되 합이 target과 정확히 같도록 소수 부분이 큰 순서로 1원씩 올린다.
+function tcDistribute(values, target) {
+  const floors = values.map((v) => Math.floor(v + 1e-9));
+  let remainder = target - floors.reduce((s, v) => s + v, 0);
+  const order = values
+    .map((v, i) => [v - floors[i], i])
+    .sort((a, b) => b[0] - a[0] || a[1] - b[1])
+    .map((pair) => pair[1]);
+  for (let k = 0; remainder > 0 && order.length; k = (k + 1) % order.length, remainder--) floors[order[k]] += 1;
+  return floors;
+}
+
 // 병별 총비용 표 (원화). 배송비·DHL 수수료는 병수대로 균등 배분, 세금은 병별 계산.
 function tcRenderPerBottle(countries) {
   tcPerBottle.innerHTML = "";
@@ -439,6 +451,18 @@ function tcRenderPerBottle(countries) {
       const fee = ((result.dhlFee * shares[i].qty) / totalQty) * localToKrw;
       const total = product + ship + tax + fee;
       rows.push({ label: b.label || `위스키 ${i + 1}`, qty: shares[i].qty, product, ship, tax, fee, total, each: total / shares[i].qty });
+    });
+    // 칸마다 따로 반올림하면 가로·세로 합이 1~2원씩 어긋나므로, 열 합계를 먼저 정수로 정하고 그 안에서 병별로 나눈다.
+    const keys = ["product", "ship", "tax", "fee"];
+    const columnSums = keys.map((k) => rows.reduce((s, r) => s + r[k], 0));
+    const columnInts = tcDistribute(columnSums, Math.round(columnSums.reduce((s, v) => s + v, 0)));
+    keys.forEach((k, j) => {
+      const ints = tcDistribute(rows.map((r) => r[k]), columnInts[j]);
+      rows.forEach((r, i) => (r[k] = ints[i]));
+    });
+    rows.forEach((r) => {
+      r.total = r.product + r.ship + r.tax + r.fee;
+      r.each = Math.round(r.total / r.qty);
     });
     const sum = (key) => rows.reduce((s, r) => s + r[key], 0);
 
@@ -471,7 +495,7 @@ function tcRenderPerBottle(countries) {
     }
     const foot = document.createElement("tr");
     foot.className = "tc-table-total";
-    foot.innerHTML = `<th scope="row">합계</th><td>${totalQty}</td><td>${won(sum("product"))}</td><td>${won(sum("ship"))}</td><td>${won(sum("tax"))}</td><td>${won(sum("fee"))}</td><td>${won(sum("total"))}</td><td>${won(sum("total") / totalQty)}</td>`;
+    foot.innerHTML = `<th scope="row">합계</th><td>${totalQty}</td><td>${won(sum("product"))}</td><td>${won(sum("ship"))}</td><td>${won(sum("tax"))}</td><td>${won(sum("fee"))}</td><td>${won(sum("total"))}</td><td>${won(Math.round(sum("total") / totalQty))}</td>`;
     tbody.appendChild(foot);
     table.appendChild(tbody);
     wrap.appendChild(table);

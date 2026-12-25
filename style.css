@@ -1084,3 +1084,7 @@ body.no-scroll {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.tc-table thead th:first-child {
+  text-align: left;
+}
