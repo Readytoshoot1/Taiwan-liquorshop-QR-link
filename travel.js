@@ -1,5 +1,6 @@
 const categoryBtns = document.querySelectorAll("#travelCategoryTabs .tab-btn");
 const travelSearch = document.getElementById("travelSearch");
+setupRecentSearch(travelSearch, "recentSearch_travel", travelSearch);
 const travelSort = document.getElementById("travelSort");
 const travelReviewOnly = document.getElementById("travelReviewOnly");
 const travelList = document.getElementById("travelList");

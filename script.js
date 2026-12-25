@@ -8,6 +8,7 @@ const modalClose = document.getElementById("modalClose");
 const modalLinks = document.getElementById("modalLinks");
 const modalNote = document.getElementById("modalNote");
 const searchInput = document.getElementById("searchInput");
+setupRecentSearch(searchInput, "recentSearch_qr", document.querySelector("#qr .search-wrap"));
 
 let items = [];
 let photoIndex = {};
