@@ -979,3 +979,71 @@ body.no-scroll {
     color: #8fe0b8;
   }
 }
+
+.tc-perbottle {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 1.5rem;
+}
+
+.tc-perbottle h3 {
+  margin: 0.5rem 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.tc-perbottle h4 {
+  margin: 1rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.tc-perbottle-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.tc-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card-bg);
+}
+
+.tc-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.tc-table th,
+.tc-table td {
+  padding: 0.5rem 0.6rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.tc-table thead th {
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--bg);
+}
+
+.tc-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  white-space: normal;
+  min-width: 7rem;
+}
+
+.tc-table tr:last-child th,
+.tc-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tc-table-total th,
+.tc-table-total td {
+  font-weight: 700;
+  background: var(--bg);
+}
