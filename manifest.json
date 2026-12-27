@@ -61,6 +61,25 @@
     ]
   },
   {
+    "region": "더우류",
+    "name": "래원주장",
+    "file": "images/더우류_래원주장.png",
+    "links": [
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/FuoMCtdweDPGhDAm7"
+      },
+      {
+        "label": "안주남리뷰 (2612)",
+        "url": "https://youtu.be/3TBuU_IBMPQ?si=S0AFPDRUW2AW4KXI"
+      },
+      {
+        "label": "FACEBOOK",
+        "url": "https://www.facebook.com/pages/%E5%BE%A0%E5%9C%93%E9%85%92%E8%8E%8A/102865259809754"
+      }
+    ]
+  },
+  {
     "region": "린커우",
     "name": "조조위스키",
     "file": "images/린커우_조조위스키.jpg",
@@ -99,6 +118,25 @@
       }
     ],
     "note": "온라인카드결제 가능"
+  },
+  {
+    "region": "베이강",
+    "name": "전구어주",
+    "file": "images/베이강_전구어주.jpg",
+    "links": [
+      {
+        "label": "LINE",
+        "url": "https://line.me/ti/p/qPYTKgbZR6"
+      },
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/8pYQMfJzC6peunXD9"
+      },
+      {
+        "label": "안주남리뷰 (2612)",
+        "url": "https://youtu.be/9cg2oDC6WEU?si=gGoe3Yluu8uAGtBk"
+      }
+    ]
   },
   {
     "region": "신베이",
@@ -140,8 +178,23 @@
         "url": "https://maps.app.goo.gl/pjD6Z7YfKuXnkSvAA"
       },
       {
-        "label": "안주남리뷰 (2510)",
-        "url": "https://www.youtube.com/watch?v=gdg8bCMFCWY"
+        "label": "안주남리뷰 (2511)",
+        "url": "https://youtu.be/7SCPBHOx9WI?si=NQlkVvgN3gtrqaNQ"
+      }
+    ]
+  },
+  {
+    "region": "자이시",
+    "name": "주객방",
+    "file": "images/자이시_주객방.png",
+    "links": [
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/Mogo7YCXWGQcoTT6A"
+      },
+      {
+        "label": "안주남리뷰 (2612)",
+        "url": "https://youtu.be/8WyFD57NUGA?si=M57AhkBumzWkrn9a"
       }
     ]
   },
@@ -230,8 +283,21 @@
       {
         "label": "LINE",
         "url": "https://line.me/ti/p/5-J3zVtnAH"
+      },
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/hhcYRJgog3ckb8jYA"
+      },
+      {
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/tFZ1HJq0EzU?si=If4QjcjMnubZqz__"
+      },
+      {
+        "label": "FACEBOOK",
+        "url": "https://www.facebook.com/WinegardenWiskyshop"
       }
-    ]
+    ],
+    "note": "독병이 많은 리커샵"
   },
   {
     "region": "타오위안",
@@ -583,8 +649,8 @@
         "url": "https://maps.app.goo.gl/8Tqv5Rv6qBvvxUsd9?g_st=ac"
       },
       {
-        "label": "안주남리뷰 (2610)",
-        "url": "https://youtu.be/iQsLslXEFm8?si=k9dfJRQAbAO1o1wc"
+        "label": "안주남리뷰 (2611)",
+        "url": "https://youtu.be/M7o7-avt_c0?si=Qw9uN2PT5W8c3DS6"
       }
     ],
     "note": "무조건 예약방문, 인스타에 제품 목록 확인 후 라인으로 예약"
@@ -692,6 +758,21 @@
       {
         "label": "지도",
         "url": "https://maps.app.goo.gl/XLSNnFvihfFWzdr76"
+      }
+    ]
+  },
+  {
+    "region": "타이중",
+    "name": "위륜양주(미촌점)",
+    "file": "images/타이중_위륜양주(미촌점).png",
+    "links": [
+      {
+        "label": "지도",
+        "url": "https://maps.app.goo.gl/NtiJm6kNH7Wd9pQ16"
+      },
+      {
+        "label": "안주남리뷰 (2512)",
+        "url": "https://youtu.be/eg8-tD5M7tQ?si=LUQO_008PhEzQlfK"
       }
     ]
   },
