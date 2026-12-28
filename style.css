@@ -1426,3 +1426,38 @@ body.no-scroll {
 .wk-tasting-row strong {
   color: var(--text);
 }
+
+.wk-table td.wk-td-wrap {
+  white-space: normal;
+  min-width: 16rem;
+  max-width: 26rem;
+  line-height: 1.45;
+}
+
+.wk-history p strong {
+  color: var(--text);
+}
+
+.wk-table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.wk-table td.wk-td-narrow {
+  min-width: 11rem;
+  max-width: 18rem;
+}
+
+.wk-table th:first-child,
+.wk-table td:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--card-bg);
+  font-weight: 600;
+}
+
+.wk-table td.wk-td-ppm {
+  white-space: normal;
+  min-width: 4rem;
+  max-width: 9rem;
+}

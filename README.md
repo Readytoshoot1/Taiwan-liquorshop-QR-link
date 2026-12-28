@@ -17,7 +17,7 @@
 3. **유니온페이 할인** — 유니온페이 할인 정보 페이지를 탭 안에 iframe으로 불러온다. 페이지가 안 보이면 "새 창에서 열기" 버튼을 사용한다.
 4. **세금 계산기** (`tax-calculator.js`) — 해외(USD/GBP/EUR/JPY)에서 위스키를 구매해 DHL로 대만·일본·한국에 보낼 때 드는 세금 + DHL 수수료를 계산한다. 위스키를 여러 병 담으면 국가별 세금·간이통관/정식통관 구분·통관 경고(5L/10L 한도 등)를 자동으로 보여준다. 환율은 `open.er-api.com`에서 자동으로 불러오고, 필요하면 직접 수정할 수 있다. 입력값은 `localStorage`에 저장된다.
 5. **위스키 가격표** (`whisky/index.html` + `whisky/data.json`) — 대만 주류상점 22곳, 위스키 5,997병의 가격·WhiskyBase(WB) 점수 등을 조회하는 별도 서브 페이지를 iframe으로 띄운다. `data.json`이 8MB대로 커서 로딩이 느릴 수 있다. 이 탭의 생성 스크립트/파이프라인은 이 저장소에 없고(다른 작업에서 만들어진 결과물을 그대로 올린 것), 내부 구조를 깊이 알아야 하면 `whisky/index.html`을 직접 열어서 확인해야 한다. `Whisky_compact/whisky_compact_20261104.xlsx`는 아마 그 원본 엑셀로 보이는 로컬 파일이며, git에는 올리지 않았고 사이트에서 쓰지도 않는다.
-6. **위스키 정보** (`whiskey.js`, 데이터는 `whiskey_information/*.json`) — 관심 위스키 시리즈의 배치별 정보와 히스토리를 카드/표로 보여준다. 정렬(배치 순서·최신순·도수순·평점순·10년급 랭킹순, 데이터가 없는 항목은 자동으로 숨김), 캐스크 비율 막대, 확인 필요 항목 표시를 지원한다. 시리즈가 2개 이상이면 위쪽에 시리즈 탭이 생긴다.
+6. **위스키 정보** (`whiskey.js`, 데이터는 `whiskey_information/*.json`) — 관심 위스키 시리즈의 배치별 정보와 히스토리를 카드/표로 보여준다 (기본 화면은 표). 정렬(배치 순서·최신순·도수순·PPM순·평점순·10년급 랭킹순, 데이터가 없는 항목은 자동으로 숨김), 캐스크 비율 막대, 확인 필요 항목 표시를 지원한다. 시리즈가 2개 이상이면 위쪽에 시리즈 탭이 생긴다.
 
 ## 매장 사진 갤러리
 
@@ -155,7 +155,7 @@
 
 시리즈 하나가 JSON 파일 하나다. 새 시리즈는 `whiskey_information/`에 JSON을 추가하고 `python build_whiskey_index.py`를 실행하면 탭에 나타난다 (`index.json`은 자동 생성, 직접 고치지 않는다). 기존 시리즈에 배치를 추가할 때는 `releases` 배열에 항목을 더하고 `last_updated`를 갱신한다.
 
-- 구조는 두 가지를 지원한다. (1) `series` + `releases[]` (2) `metadata` + `eras[]` + `batches[]` (스프링뱅크 12년 CS 파일처럼 시기별로 묶는 형태, `batches` 항목은 `batch`, `release_year`, `bottling_month`, `abv`, `casks{bourbon:65,...}`, `cask_summary`, `cask_ratio_confirmed_on_label`, `summary`, `highlights[]`, `tasting_notes{nose,palate,finish}`, `era_id`). `eras`가 있으면 카드가 시기별 제목 아래 묶인다. 시리즈 탭 이름을 짧게 하려면 `tab_label`(또는 `metadata.tab_label`)을 넣는다.
+- 구조는 세 가지를 지원한다. (1) `series` + `releases[]` (3) `meta` + `releases[]` (옥토모어 파일처럼 `batch`, `name_ko`, `category`, `era`, `series`, `sub_series`, `release_year`, `abv`, `ppm`, `ppm_note`, `age_years`, `barley_origin`, `cask_summary_ko`, `highlights_ko`, `whiskybase{score,score_approx,status,votes,reference}`, `verification_note`, 그리고 `meta.naming_convention`·`meta.key_insights`·`meta.verification_notes`가 "명명 규칙/핵심 인사이트/데이터 안내"로 표시된다) (2) `metadata` + `eras[]` + `batches[]` (스프링뱅크 12년 CS 파일처럼 시기별로 묶는 형태, `batches` 항목은 `batch`, `release_year`, `bottling_month`, `abv`, `casks{bourbon:65,...}`, `cask_summary`, `cask_ratio_confirmed_on_label`, `summary`, `highlights[]`, `tasting_notes{nose,palate,finish}`, `era_id`). `eras`가 있으면 카드가 시기별 제목 아래 묶인다. 시리즈 탭 이름을 짧게 하려면 `tab_label`(또는 `metadata.tab_label`)을 넣는다.
 - (1)번 구조의 시리즈 필수: `series`(영문명), `releases`(배열). 선택: `series_ko`, `distillery`, `region`, `last_updated`, `data_disclaimer`, **`history_ko`**(시리즈 히스토리 문장 배열 또는 문자열)
 - 배치 항목에서 쓰는 필드: `release_number`, `release_period`, `bottling_year`, `age_years`, `abv`, `bottle_count`, `barley{variety,farm}`, `casks[{type,percentage}]`(없으면 `cask_summary_ko` 문자열), `whiskybase_rating_estimate{display,min,max,is_live_verified}`, `rank_10yr`, `rank_5yr`, `review_summary_ko`, `needs_verification[]`, 그리고 **`note_ko`**(배치별 메모). 없는 필드는 화면에서 그냥 생략된다.
 - 캐스크 색은 `type`에 Bourbon/Sherry/Port/Rum이 들어 있으면 자동으로 정해진다.

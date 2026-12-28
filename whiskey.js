@@ -10,13 +10,93 @@
   const listEl = document.getElementById("wkList");
   const emptyEl = document.getElementById("wkEmpty");
 
-  const state = { series: [], active: 0, sort: "release", view: "card" };
+  const state = { series: [], active: 0, sort: "release", view: "table" };
 
   const CASK_NAMES = { bourbon: "Bourbon", sherry: "Sherry", port: "Port", rum: "Rum", burgundy: "Burgundy" };
 
   // 파일마다 구조가 달라도 같은 화면으로 그리도록 공통 형태로 바꾼다.
   // 지원: (1) series + releases[]  (2) metadata + eras[] + batches[]
+  const CATEGORY_LABELS = { ten_aged_years: "10년 숙성 에디션", special_edition: "스페셜 에디션" };
+
+  // (3) meta + releases[] (옥토모어 형태)
+  function normalizeMeta(d) {
+    const m = d.meta;
+    const conv = m.naming_convention || {};
+    const releases = d.releases;
+    const subKey = (r) => (r.sub_series ? parseInt(String(r.sub_series).slice(1), 10) || 0 : 0);
+
+    const eraIds = [...new Set(releases.map((r) => r.era).filter(Boolean))].sort((a, b) => {
+      if (a === "special") return 1;
+      if (b === "special") return -1;
+      return parseInt(a, 10) - parseInt(b, 10);
+    });
+    const eras = eraIds.map((id) => {
+      const years = releases.filter((r) => r.era === id).map((r) => r.release_year).filter(Boolean);
+      const range = years.length ? ` (${Math.min(...years)}~${Math.max(...years)})` : "";
+      const name = id === "special" ? "10년 숙성·스페셜 에디션" : `${id.replace("-", "~")} 시리즈`;
+      return { id, name: name + range };
+    });
+
+    const sections = [];
+    const convRows = Object.entries(conv).map(([k, v]) => [`${k} ${v.title || ""}`.trim(), v.description_ko || ""]);
+    if (convRows.length) sections.push({ title: "명명 규칙 (.1~.4)", rows: convRows });
+    const insightRows = (m.key_insights || []).map((x) => [x.topic_ko, x.detail_ko]);
+    if (insightRows.length) sections.push({ title: "핵심 인사이트", rows: insightRows });
+
+    const disclaimers = (m.verification_notes || []).map((x) =>
+      x.batch === "whiskybase_policy" ? `WB 평점 기준: ${x.note_ko}` : `${x.batch}: ${x.note_ko}`
+    );
+
+    return {
+      title: m.title_ko || m.title,
+      tabLabel: m.tab_label || m.title_ko || m.title,
+      subtitle: m.title_ko ? m.title : "",
+      chips: [
+        ["증류소", m.distillery],
+        ["지역", m.region],
+        ["배치", `${releases.length}개`],
+        ["업데이트", m.last_updated],
+      ],
+      history: [],
+      sections,
+      disclaimers,
+      eras,
+      items: releases.map((r) => {
+        const wb = r.whiskybase || {};
+        let rating = null;
+        if (typeof wb.score === "number") {
+          const tag = [wb.reference || "스냅샷", wb.votes && !String(wb.reference || "").includes("표") ? `${wb.votes}표` : null].filter(Boolean).join(" · ");
+          rating = { display: `${wb.score}점`, min: wb.score, max: wb.score, tag };
+        } else if (wb.score_approx) {
+          rating = { display: String(wb.score_approx), tag: "근사" };
+        }
+        const pills = [];
+        if (CATEGORY_LABELS[r.category]) pills.push(CATEGORY_LABELS[r.category]);
+        if (r.sub_series && conv[r.sub_series]) pills.push(`${r.sub_series} ${conv[r.sub_series].title}`);
+        return {
+          number: r.batch,
+          order: (r.release_year || 0) * 1000 + (r.series || 0) * 10 + subKey(r),
+          title: `${r.name_ko || r.name} · ${r.release_year}`,
+          period: r.release_year,
+          bottlingYear: r.release_year,
+          age: r.age_years,
+          abv: r.abv,
+          ppm: r.ppm,
+          ppmNote: r.ppm_note,
+          barley: r.barley_origin ? { variety: r.barley_origin } : null,
+          caskSummary: r.cask_summary_ko,
+          rating,
+          summary: r.highlights_ko,
+          highlights: pills,
+          verify: r.verification_note ? [r.verification_note] : [],
+          era: r.era,
+        };
+      }),
+    };
+  }
+
   function normalize(d) {
+    if (d.meta && Array.isArray(d.releases)) return normalizeMeta(d);
     if (Array.isArray(d.releases)) {
       return {
         title: d.series_ko || d.series,
@@ -117,9 +197,14 @@
     return null;
   }
 
+  function orderOf(r) {
+    return r.order ?? (typeof r.number === "number" ? r.number : 0);
+  }
+
   const sorters = {
-    release: (a, b) => (a.number ?? 0) - (b.number ?? 0),
-    latest: (a, b) => (b.number ?? 0) - (a.number ?? 0),
+    release: (a, b) => orderOf(a) - orderOf(b),
+    latest: (a, b) => orderOf(b) - orderOf(a),
+    ppm: (a, b) => (b.ppm ?? -1) - (a.ppm ?? -1),
     abv: (a, b) => (b.abv ?? 0) - (a.abv ?? 0),
     rating: (a, b) => {
       const x = ratingValue(a);
@@ -178,6 +263,11 @@
     return typeof n === "number" ? n.toLocaleString("ko-KR") + "병" : null;
   }
 
+  function ppmText(r) {
+    if (r.ppm && r.ppmNote) return `${r.ppm} (${r.ppmNote})`;
+    return r.ppm ? String(r.ppm) : r.ppmNote || "-";
+  }
+
   function barleyText(b) {
     return b ? [b.variety, b.farm].filter(Boolean).join(" · ") : "";
   }
@@ -196,6 +286,7 @@
     const chips = el("div", "wk-chips");
     if (r.age) chips.appendChild(chip("숙성", `${r.age}년`));
     if (r.abv) chips.appendChild(chip("도수", `${r.abv}%`));
+    if (r.ppm || r.ppmNote) chips.appendChild(chip("PPM", ppmText(r)));
     const bottles = fmtBottles(r.bottles);
     if (bottles) chips.appendChild(chip("생산량", bottles));
     if (r.bottlingYear) chips.appendChild(chip("병입", r.bottlingMonth || `${r.bottlingYear}`));
@@ -233,7 +324,8 @@
       const p = el("p", "wk-line");
       p.appendChild(el("span", "wk-line-label", "WB 평점"));
       p.appendChild(el("strong", "wk-rating", rate.display));
-      if (rate.is_live_verified === false) p.appendChild(el("span", "wk-tag", "추정"));
+      const tag = rate.tag || (rate.is_live_verified === false ? "추정" : "");
+      if (tag) p.appendChild(el("span", "wk-tag", tag));
       card.appendChild(p);
     }
 
@@ -271,12 +363,14 @@
       ["병입", (r) => r.period || "-", true],
       ["숙성", (r) => (r.age ? `${r.age}년` : "-"), has((r) => r.age)],
       ["도수", (r) => (r.abv ? `${r.abv}%` : "-"), true],
+      ["PPM", (r) => ppmText(r), has((r) => r.ppm || r.ppmNote), "wk-td-ppm"],
       ["생산량", (r) => fmtBottles(r.bottles) || "-", has((r) => r.bottles)],
       ["보리", (r) => barleyText(r.barley) || "-", has((r) => r.barley)],
-      ["캐스크", (r) => r.caskSummary || "-", true],
-      ["WB 평점", (r) => r.rating?.display || "-", has((r) => r.rating)],
+      ["캐스크", (r) => r.caskSummary || "-", true, "wk-td-wrap wk-td-narrow"],
+      ["WB 평점", (r) => (r.rating?.display ? r.rating.display + (r.rating.tag ? ` (${r.rating.tag})` : "") : "-"), has((r) => r.rating)],
       ["10년급", (r) => (r.rank10 ? `${r.rank10}위` : "-"), has((r) => r.rank10)],
-      ["특징", (r) => r.highlights.join(", ") || "-", has((r) => r.highlights.length)],
+      ["특징", (r) => r.highlights.join(", ") || "-", has((r) => r.highlights.length), "wk-td-wrap"],
+      ["설명", (r) => r.summary || "-", has((r) => r.summary), "wk-td-wrap"],
     ].filter((c) => c[2]);
 
     const wrap = el("div", "wk-table-wrap");
@@ -287,7 +381,7 @@
     const body = el("tbody");
     items.forEach((r) => {
       const tr = el("tr");
-      cols.forEach((c) => tr.appendChild(el("td", null, c[1](r))));
+      cols.forEach((c) => tr.appendChild(el("td", c[3] || null, c[1](r))));
       body.appendChild(tr);
     });
     table.appendChild(body);
@@ -327,6 +421,17 @@
       s.history.forEach((t) => d.appendChild(el("p", null, t)));
       headEl.appendChild(d);
     }
+    (s.sections || []).forEach((sec) => {
+      const d = el("details", "wk-history");
+      d.appendChild(el("summary", null, sec.title));
+      sec.rows.forEach(([heading, text]) => {
+        const row = el("p");
+        row.appendChild(el("strong", null, heading));
+        row.appendChild(document.createTextNode(" " + text));
+        d.appendChild(row);
+      });
+      headEl.appendChild(d);
+    });
     if (s.disclaimers.length) {
       const d = el("details", "wk-disclaimer");
       d.appendChild(el("summary", null, "데이터 안내"));
@@ -341,6 +446,7 @@
       release: true,
       latest: true,
       abv: s.items.some((r) => r.abv),
+      ppm: s.items.some((r) => r.ppm),
       rating: s.items.some((r) => ratingValue(r) !== null),
       rank: s.items.some((r) => r.rank10),
     };
