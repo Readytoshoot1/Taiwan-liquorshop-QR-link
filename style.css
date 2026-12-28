@@ -1586,3 +1586,51 @@ body.no-scroll {
   font-size: 0.85rem;
   line-height: 1.55;
 }
+
+/* ---- 위스키 정보 검색 / 휴대폰 표 ---- */
+.wk-search {
+  margin-top: 0.9rem;
+}
+
+.wk-tab-none {
+  opacity: 0.45;
+}
+
+.wk-table th:first-child,
+.wk-table td:first-child {
+  z-index: 1;
+  box-shadow: inset -1px 0 0 var(--border);
+}
+
+@media (max-width: 640px) {
+  /* 16px보다 작으면 아이폰이 입력할 때 화면을 확대한다 */
+  .wk-search .search-input {
+    font-size: 16px;
+  }
+
+  .wk-table th,
+  .wk-table td {
+    padding: 0.5rem 0.6rem;
+  }
+
+  /* 고정된 첫 열이 긴 이름 때문에 화면을 가리지 않게 한다 */
+  .wk-table th:first-child,
+  .wk-table td:first-child {
+    width: 5.5rem;
+    min-width: 5.5rem;
+    max-width: 5.5rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  .wk-table td.wk-td-wrap {
+    min-width: 12rem;
+    max-width: 15rem;
+  }
+
+  .wk-table td.wk-td-narrow {
+    min-width: 9rem;
+    max-width: 12rem;
+  }
+}

@@ -10,7 +10,10 @@
   const listEl = document.getElementById("wkList");
   const emptyEl = document.getElementById("wkEmpty");
 
-  const state = { series: [], active: 0, sort: "release", view: "table" };
+  const searchEl = document.getElementById("wkSearch");
+  const emptyText = emptyEl.textContent;
+
+  const state = { series: [], active: 0, sort: "release", view: "table", query: "" };
 
   const CASK_NAMES = { bourbon: "Bourbon", sherry: "Sherry", port: "Port", rum: "Rum", burgundy: "Burgundy" };
 
@@ -240,6 +243,56 @@
         };
       }),
     };
+  }
+
+  // ---- 키워드 검색 ----
+  // 한글·영문 표기가 섞여 있어, 같은 뜻의 말은 어느 쪽으로 찾아도 나오게 한다.
+  const SYNONYMS = [
+    ["bourbon", "버번"],
+    ["sherry", "셰리", "쉐리"],
+    ["port", "포트"],
+    ["rum", "럼"],
+    ["burgundy", "버건디", "부르고뉴"],
+  ];
+
+  function searchKey(text) {
+    return String(text).toLowerCase().replace(/\s/g, "");
+  }
+
+  // 항목 안의 글자와 숫자를 모두 모은다
+  function collectText(value, out) {
+    if (value === null || value === undefined || typeof value === "boolean") return;
+    if (typeof value === "object") Object.values(value).forEach((v) => collectText(v, out));
+    else out.push(value);
+  }
+
+  function indexItem(s, r) {
+    const { order, era, ...shown } = r;
+    const out = [s.title, s.subtitle];
+    collectText(shown, out);
+    if (r.age) out.push(`${r.age}년`);
+    if (r.abv) out.push(`${r.abv}%`);
+    if (r.ppm) out.push(`${r.ppm}ppm`);
+    let text = out.filter(Boolean).map(searchKey).join("|");
+    SYNONYMS.forEach((group) => {
+      // port가 support 같은 낱말에 걸리지 않도록 영문은 낱말 단위로 확인한다
+      const raw = out.join(" ").toLowerCase();
+      const hit = group.some((w) => (/^[a-z]+$/.test(w) ? new RegExp(`\\b${w}\\b`).test(raw) : raw.includes(w)));
+      if (hit) text += "|" + group.join("|");
+    });
+    return text;
+  }
+
+  // 여러 단어를 넣으면 모두 들어 있는 항목만 남긴다
+  function matches(s, r) {
+    const words = state.query.split(/\s+/).filter(Boolean).map(searchKey);
+    if (!words.length) return true;
+    r._text = r._text || indexItem(s, r);
+    return words.every((w) => r._text.includes(w));
+  }
+
+  function matchCount(s) {
+    return (s.kind === "guide" ? allEditions(s) : s.items).filter((r) => matches(s, r)).length;
   }
 
   function el(tag, className, text) {
@@ -556,7 +609,7 @@
     return card;
   }
 
-  function buildGuideTable(s) {
+  function buildGuideTable(s, editions) {
     const cols = ["한국 세대", "대만 판", "시세(TWD)", "평가", "구분 포인트", "특징"];
     const wrap = el("div", "wk-table-wrap");
     const table = el("table", "wk-table");
@@ -564,7 +617,7 @@
     cols.forEach((c) => head.appendChild(el("th", null, c)));
     table.appendChild(el("thead")).appendChild(head);
     const body = el("tbody");
-    allEditions(s).forEach((e) => {
+    editions.forEach((e) => {
       const tr = el("tr");
       tr.appendChild(el("td", null, e.group));
       tr.appendChild(el("td", null, e.name));
@@ -585,13 +638,17 @@
   function renderGuide(s) {
     listEl.innerHTML = "";
     listEl.className = "wk-list wk-guide";
-    listEl.appendChild(buildFlow(s));
+    if (!state.query) listEl.appendChild(buildFlow(s));
+    const editions = allEditions(s).filter((e) => matches(s, e));
+    if (!editions.length) return;
     if (state.view === "table") {
       listEl.className = "wk-list wk-list-table wk-guide";
-      listEl.appendChild(buildGuideTable(s));
+      listEl.appendChild(buildGuideTable(s, editions));
       return;
     }
     s.groups.forEach((g) => {
+      const shown = g.editions.filter((e) => editions.includes(e));
+      if (!shown.length) return;
       const h = el("div", "wk-era");
       const t = el("h3", null, g.name);
       const badge = evalBadge(g.evaluation);
@@ -602,7 +659,7 @@
       h.appendChild(t);
       if (g.evaluation?.summary) h.appendChild(el("p", null, g.evaluation.summary));
       listEl.appendChild(h);
-      g.editions.forEach((e) => listEl.appendChild(buildGuideCard(e)));
+      shown.forEach((e) => listEl.appendChild(buildGuideCard(e)));
     });
   }
 
@@ -610,7 +667,9 @@
     seriesTabsEl.innerHTML = "";
     seriesTabsEl.hidden = state.series.length <= 1;
     state.series.forEach((s, i) => {
-      const btn = el("button", "tab-btn" + (i === state.active ? " active" : ""), s.tabLabel);
+      const count = state.query ? matchCount(s) : null;
+      const label = count === null ? s.tabLabel : `${s.tabLabel} (${count})`;
+      const btn = el("button", "tab-btn" + (i === state.active ? " active" : "") + (count === 0 ? " wk-tab-none" : ""), label);
       btn.type = "button";
       btn.addEventListener("click", () => {
         state.active = i;
@@ -713,7 +772,15 @@
       emptyEl.hidden = false;
       return;
     }
-    emptyEl.hidden = true;
+    const found = matchCount(s);
+    emptyEl.hidden = found > 0;
+    if (state.query && !found) {
+      emptyEl.textContent = state.series.some((x) => matchCount(x))
+        ? "이 시리즈에는 검색 결과가 없습니다. 위에서 숫자가 있는 시리즈를 눌러 보세요."
+        : "검색 결과가 없습니다.";
+    } else {
+      emptyEl.textContent = emptyText;
+    }
     renderHead(s);
     sortEl.hidden = s.kind === "guide";
     if (s.kind === "guide") {
@@ -721,12 +788,19 @@
       return;
     }
     updateSortOptions(s);
-    const items = [...s.items].sort(sorters[state.sort]);
+    const items = s.items.filter((r) => matches(s, r)).sort(sorters[state.sort]);
     listEl.innerHTML = "";
+    if (!items.length) return;
     listEl.className = state.view === "table" ? "wk-list wk-list-table" : "wk-list";
     if (state.view === "table") listEl.appendChild(buildTable(items));
     else appendCards(s, items);
   }
+
+  searchEl.addEventListener("input", () => {
+    state.query = searchEl.value.trim();
+    render();
+  });
+  setupRecentSearch(searchEl, "recentSearch_whiskey", root.querySelector(".wk-search"));
 
   sortEl.addEventListener("change", () => {
     state.sort = sortEl.value;
