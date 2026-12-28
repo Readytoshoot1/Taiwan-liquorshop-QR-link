@@ -1381,3 +1381,48 @@ body.no-scroll {
 .tabs[hidden] {
   display: none;
 }
+
+.wk-cask-burgundy { background: #4f1636; }
+
+.wk-hls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.wk-hl {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.wk-era {
+  grid-column: 1 / -1;
+  margin-top: 0.6rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.wk-era h3 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.wk-era p {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.wk-tasting-row {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+.wk-tasting-row strong {
+  color: var(--text);
+}

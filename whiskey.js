@@ -12,6 +12,95 @@
 
   const state = { series: [], active: 0, sort: "release", view: "card" };
 
+  const CASK_NAMES = { bourbon: "Bourbon", sherry: "Sherry", port: "Port", rum: "Rum", burgundy: "Burgundy" };
+
+  // 파일마다 구조가 달라도 같은 화면으로 그리도록 공통 형태로 바꾼다.
+  // 지원: (1) series + releases[]  (2) metadata + eras[] + batches[]
+  function normalize(d) {
+    if (Array.isArray(d.releases)) {
+      return {
+        title: d.series_ko || d.series,
+        tabLabel: d.tab_label || d.series_ko || d.series,
+        subtitle: d.series_ko ? d.series : "",
+        chips: [
+          ["증류소", d.distillery],
+          ["지역", d.region],
+          ["배치", `${d.releases.length}개`],
+          ["업데이트", d.last_updated],
+        ],
+        history: Array.isArray(d.history_ko) ? d.history_ko : d.history_ko ? [d.history_ko] : [],
+        disclaimers: d.data_disclaimer ? [d.data_disclaimer] : [],
+        eras: Array.isArray(d.eras) ? d.eras : [],
+        items: d.releases.map((r) => ({
+          number: r.release_number,
+          title: r.release_period ? `${r.release_number}차 · ${r.release_period}` : `${r.release_number}차`,
+          period: r.release_period || r.bottling_year,
+          bottlingYear: r.bottling_year,
+          age: r.age_years,
+          abv: r.abv,
+          bottles: r.bottle_count,
+          barley: r.barley,
+          casks: r.casks,
+          caskSummary: r.cask_summary_ko,
+          caskEstimated: false,
+          rating: r.whiskybase_rating_estimate,
+          rank10: r.rank_10yr,
+          rank5: r.rank_5yr,
+          summary: r.review_summary_ko,
+          note: r.note_ko,
+          highlights: r.highlights || [],
+          tasting: r.tasting_notes,
+          verify: r.needs_verification,
+          era: r.era_id,
+        })),
+      };
+    }
+    const m = d.metadata || {};
+    const flags = [];
+    if (m.natural_colour) flags.push("착색 없음");
+    if (m.non_chill_filtered) flags.push("비냉각여과");
+    const notes = Array.isArray(m.notes) ? m.notes : m.notes ? [m.notes] : [];
+    return {
+      title: m.title || m.title_en || "",
+      tabLabel: m.tab_label || String(m.title || m.title_en || "").replace(/\s*총정리$/, ""),
+      subtitle: m.title_en || "",
+      chips: [
+        ["증류소", m.distillery],
+        ["지역", m.region],
+        ["숙성", m.age_statement ? `${m.age_statement}년` : null],
+        ["기간", m.year_range],
+        ["배치", `${d.batches.length}개`],
+        ["특징", flags.join(" · ") || null],
+        ["확인일", m.last_verified],
+      ],
+      history: [],
+      disclaimers: notes,
+      eras: Array.isArray(d.eras) ? d.eras : [],
+      items: d.batches.map((b) => {
+        const casks = b.casks && typeof b.casks === "object"
+          ? Object.entries(b.casks).map(([type, percentage]) => ({ type: CASK_NAMES[type] || type, percentage }))
+          : null;
+        return {
+          number: b.batch,
+          title: `${b.batch_label || "Batch " + b.batch} · ${b.bottling_month || b.release_year}`,
+          period: b.bottling_month || b.release_year,
+          bottlingYear: b.release_year,
+          bottlingMonth: b.bottling_month,
+          age: m.age_statement,
+          abv: b.abv,
+          casks,
+          caskSummary: b.cask_summary,
+          caskEstimated: b.cask_ratio_confirmed_on_label === false,
+          summary: b.summary,
+          note: b.note_ko,
+          highlights: b.highlights || [],
+          tasting: b.tasting_notes,
+          era: b.era_id,
+        };
+      }),
+    };
+  }
+
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -20,7 +109,7 @@
   }
 
   function ratingValue(r) {
-    const e = r.whiskybase_rating_estimate;
+    const e = r.rating;
     if (!e) return null;
     if (typeof e.min === "number" && typeof e.max === "number") return (e.min + e.max) / 2;
     if (typeof e.max === "number") return e.max;
@@ -29,8 +118,9 @@
   }
 
   const sorters = {
-    release: (a, b) => (a.release_number ?? 0) - (b.release_number ?? 0),
-    latest: (a, b) => (b.release_number ?? 0) - (a.release_number ?? 0),
+    release: (a, b) => (a.number ?? 0) - (b.number ?? 0),
+    latest: (a, b) => (b.number ?? 0) - (a.number ?? 0),
+    abv: (a, b) => (b.abv ?? 0) - (a.abv ?? 0),
     rating: (a, b) => {
       const x = ratingValue(a);
       const y = ratingValue(b);
@@ -39,7 +129,7 @@
       if (y === null) return -1;
       return y - x;
     },
-    rank: (a, b) => (a.rank_10yr ?? 999) - (b.rank_10yr ?? 999),
+    rank: (a, b) => (a.rank10 ?? 999) - (b.rank10 ?? 999),
   };
 
   function caskClass(type) {
@@ -48,10 +138,11 @@
     if (t.includes("sherry") || t.includes("셰리")) return "wk-cask-sherry";
     if (t.includes("port") || t.includes("포트")) return "wk-cask-port";
     if (t.includes("rum") || t.includes("럼")) return "wk-cask-rum";
+    if (t.includes("burgundy") || t.includes("버건디")) return "wk-cask-burgundy";
     return "wk-cask-other";
   }
 
-  function caskBar(casks) {
+  function caskBar(casks, estimated) {
     const wrap = el("div", "wk-cask");
     const bar = el("div", "wk-cask-bar");
     const legend = el("div", "wk-cask-legend");
@@ -66,6 +157,7 @@
       item.appendChild(document.createTextNode(`${c.type} ${pct}%`));
       legend.appendChild(item);
     });
+    if (estimated) legend.appendChild(el("span", "wk-tag", "비율 추정"));
     wrap.append(bar, legend);
     return wrap;
   }
@@ -86,49 +178,57 @@
     return typeof n === "number" ? n.toLocaleString("ko-KR") + "병" : null;
   }
 
-  function releaseTitle(r) {
-    return r.release_period ? `${r.release_number}차 · ${r.release_period}` : `${r.release_number}차`;
+  function barleyText(b) {
+    return b ? [b.variety, b.farm].filter(Boolean).join(" · ") : "";
   }
 
   function buildCard(r) {
     const card = el("article", "wk-card");
 
     const top = el("div", "wk-card-top");
-    top.appendChild(el("h3", "wk-card-title", releaseTitle(r)));
+    top.appendChild(el("h3", "wk-card-title", r.title));
     const ranks = el("div", "wk-ranks");
-    if (r.rank_10yr) ranks.appendChild(rankBadge("10년급 랭킹", r.rank_10yr));
-    if (r.rank_5yr) ranks.appendChild(rankBadge("5년 이내 랭킹", r.rank_5yr));
+    if (r.rank10) ranks.appendChild(rankBadge("10년급 랭킹", r.rank10));
+    if (r.rank5) ranks.appendChild(rankBadge("5년 이내 랭킹", r.rank5));
     top.appendChild(ranks);
     card.appendChild(top);
 
     const chips = el("div", "wk-chips");
-    if (r.age_years) chips.appendChild(chip("숙성", `${r.age_years}년`));
+    if (r.age) chips.appendChild(chip("숙성", `${r.age}년`));
     if (r.abv) chips.appendChild(chip("도수", `${r.abv}%`));
-    const bottles = fmtBottles(r.bottle_count);
+    const bottles = fmtBottles(r.bottles);
     if (bottles) chips.appendChild(chip("생산량", bottles));
-    if (r.bottling_year) chips.appendChild(chip("병입", `${r.bottling_year}`));
+    if (r.bottlingYear) chips.appendChild(chip("병입", r.bottlingMonth || `${r.bottlingYear}`));
     card.appendChild(chips);
 
-    if (r.barley && (r.barley.variety || r.barley.farm)) {
+    if (r.highlights.length) {
+      const hl = el("div", "wk-hls");
+      r.highlights.forEach((t) => hl.appendChild(el("span", "wk-hl", t)));
+      card.appendChild(hl);
+    }
+
+    const barley = barleyText(r.barley);
+    if (barley) {
       const b = el("p", "wk-line");
       b.appendChild(el("span", "wk-line-label", "보리"));
-      b.appendChild(document.createTextNode([r.barley.variety, r.barley.farm].filter(Boolean).join(" · ")));
+      b.appendChild(document.createTextNode(barley));
       card.appendChild(b);
     }
 
     if (Array.isArray(r.casks) && r.casks.length) {
       const c = el("div", "wk-line");
       c.appendChild(el("span", "wk-line-label", "캐스크"));
-      c.appendChild(caskBar(r.casks));
+      c.appendChild(caskBar(r.casks, r.caskEstimated));
       card.appendChild(c);
-    } else if (r.cask_summary_ko) {
+    } else if (r.caskSummary) {
       const c = el("p", "wk-line");
       c.appendChild(el("span", "wk-line-label", "캐스크"));
-      c.appendChild(document.createTextNode(r.cask_summary_ko));
+      c.appendChild(document.createTextNode(r.caskSummary));
+      if (r.caskEstimated) c.appendChild(el("span", "wk-tag", "추정"));
       card.appendChild(c);
     }
 
-    const rate = r.whiskybase_rating_estimate;
+    const rate = r.rating;
     if (rate && rate.display) {
       const p = el("p", "wk-line");
       p.appendChild(el("span", "wk-line-label", "WB 평점"));
@@ -137,43 +237,57 @@
       card.appendChild(p);
     }
 
-    if (r.review_summary_ko) card.appendChild(el("p", "wk-review", r.review_summary_ko));
-    if (r.note_ko) card.appendChild(el("p", "wk-note", r.note_ko));
+    if (r.summary) card.appendChild(el("p", "wk-review", r.summary));
+    if (r.note) card.appendChild(el("p", "wk-note", r.note));
 
-    if (Array.isArray(r.needs_verification) && r.needs_verification.length) {
+    if (r.tasting && (r.tasting.nose || r.tasting.palate || r.tasting.finish)) {
+      const d = el("details", "wk-verify wk-tasting");
+      d.appendChild(el("summary", null, "테이스팅 노트"));
+      [["향", r.tasting.nose], ["맛", r.tasting.palate], ["피니시", r.tasting.finish]].forEach(([label, text]) => {
+        if (!text) return;
+        const row = el("p", "wk-tasting-row");
+        row.appendChild(el("strong", null, label));
+        row.appendChild(document.createTextNode(" " + text));
+        d.appendChild(row);
+      });
+      card.appendChild(d);
+    }
+
+    if (Array.isArray(r.verify) && r.verify.length) {
       const d = el("details", "wk-verify");
       d.appendChild(el("summary", null, "확인 필요 항목"));
       const ul = el("ul");
-      r.needs_verification.forEach((t) => ul.appendChild(el("li", null, t)));
+      r.verify.forEach((t) => ul.appendChild(el("li", null, t)));
       d.appendChild(ul);
       card.appendChild(d);
     }
     return card;
   }
 
-  function buildTable(releases) {
+  function buildTable(items) {
+    const has = (fn) => items.some((r) => fn(r));
+    const cols = [
+      ["배치", (r) => String(r.number), true],
+      ["병입", (r) => r.period || "-", true],
+      ["숙성", (r) => (r.age ? `${r.age}년` : "-"), has((r) => r.age)],
+      ["도수", (r) => (r.abv ? `${r.abv}%` : "-"), true],
+      ["생산량", (r) => fmtBottles(r.bottles) || "-", has((r) => r.bottles)],
+      ["보리", (r) => barleyText(r.barley) || "-", has((r) => r.barley)],
+      ["캐스크", (r) => r.caskSummary || "-", true],
+      ["WB 평점", (r) => r.rating?.display || "-", has((r) => r.rating)],
+      ["10년급", (r) => (r.rank10 ? `${r.rank10}위` : "-"), has((r) => r.rank10)],
+      ["특징", (r) => r.highlights.join(", ") || "-", has((r) => r.highlights.length)],
+    ].filter((c) => c[2]);
+
     const wrap = el("div", "wk-table-wrap");
     const table = el("table", "wk-table");
     const head = el("tr");
-    ["차수", "병입", "숙성", "도수", "생산량", "보리", "캐스크", "WB 평점", "10년급"].forEach((h) =>
-      head.appendChild(el("th", null, h))
-    );
+    cols.forEach((c) => head.appendChild(el("th", null, c[0])));
     table.appendChild(el("thead")).appendChild(head);
     const body = el("tbody");
-    releases.forEach((r) => {
+    items.forEach((r) => {
       const tr = el("tr");
-      const cells = [
-        `${r.release_number}차`,
-        r.release_period || r.bottling_year || "-",
-        r.age_years ? `${r.age_years}년` : "-",
-        r.abv ? `${r.abv}%` : "-",
-        fmtBottles(r.bottle_count) || "-",
-        r.barley ? [r.barley.variety, r.barley.farm].filter(Boolean).join(" · ") : "-",
-        r.cask_summary_ko || "-",
-        r.whiskybase_rating_estimate?.display || "-",
-        r.rank_10yr ? `${r.rank_10yr}위` : "-",
-      ];
-      cells.forEach((t) => tr.appendChild(el("td", null, String(t))));
+      cols.forEach((c) => tr.appendChild(el("td", null, c[1](r))));
       body.appendChild(tr);
     });
     table.appendChild(body);
@@ -185,7 +299,7 @@
     seriesTabsEl.innerHTML = "";
     seriesTabsEl.hidden = state.series.length <= 1;
     state.series.forEach((s, i) => {
-      const btn = el("button", "tab-btn" + (i === state.active ? " active" : ""), s.series_ko || s.series);
+      const btn = el("button", "tab-btn" + (i === state.active ? " active" : ""), s.tabLabel);
       btn.type = "button";
       btn.addEventListener("click", () => {
         state.active = i;
@@ -197,31 +311,66 @@
 
   function renderHead(s) {
     headEl.innerHTML = "";
-    const title = el("h2", "wk-title", s.series_ko || s.series);
-    headEl.appendChild(title);
-    if (s.series_ko && s.series) headEl.appendChild(el("p", "wk-subtitle", s.series));
+    headEl.appendChild(el("h2", "wk-title", s.title));
+    if (s.subtitle) headEl.appendChild(el("p", "wk-subtitle", s.subtitle));
 
     const meta = el("div", "wk-chips");
-    if (s.distillery) meta.appendChild(chip("증류소", s.distillery));
-    if (s.region) meta.appendChild(chip("지역", s.region));
-    meta.appendChild(chip("배치", `${s.releases.length}개`));
-    if (s.last_updated) meta.appendChild(chip("업데이트", s.last_updated));
+    s.chips.forEach(([label, value]) => {
+      if (value) meta.appendChild(chip(label, String(value)));
+    });
     headEl.appendChild(meta);
 
-    const history = Array.isArray(s.history_ko) ? s.history_ko : s.history_ko ? [s.history_ko] : [];
-    if (history.length) {
+    if (s.history.length) {
       const d = el("details", "wk-history");
       d.open = true;
       d.appendChild(el("summary", null, "시리즈 히스토리"));
-      history.forEach((t) => d.appendChild(el("p", null, t)));
+      s.history.forEach((t) => d.appendChild(el("p", null, t)));
       headEl.appendChild(d);
     }
-    if (s.data_disclaimer) {
+    if (s.disclaimers.length) {
       const d = el("details", "wk-disclaimer");
       d.appendChild(el("summary", null, "데이터 안내"));
-      d.appendChild(el("p", null, s.data_disclaimer));
+      s.disclaimers.forEach((t) => d.appendChild(el("p", null, t)));
       headEl.appendChild(d);
     }
+  }
+
+  // 평점·랭킹 데이터가 없는 시리즈에서는 해당 정렬 항목을 숨긴다.
+  function updateSortOptions(s) {
+    const available = {
+      release: true,
+      latest: true,
+      abv: s.items.some((r) => r.abv),
+      rating: s.items.some((r) => ratingValue(r) !== null),
+      rank: s.items.some((r) => r.rank10),
+    };
+    [...sortEl.options].forEach((o) => {
+      o.hidden = !available[o.value];
+      o.disabled = !available[o.value];
+    });
+    if (!available[state.sort]) state.sort = "release";
+    sortEl.value = state.sort;
+  }
+
+  function appendCards(s, items) {
+    const groupByEra = (state.sort === "release" || state.sort === "latest") && s.eras.length;
+    if (!groupByEra) {
+      items.forEach((r) => listEl.appendChild(buildCard(r)));
+      return;
+    }
+    const eraOrder = state.sort === "latest" ? [...s.eras].reverse() : s.eras;
+    const used = new Set();
+    eraOrder.forEach((era) => {
+      const group = items.filter((r) => r.era === era.id);
+      if (!group.length) return;
+      group.forEach((r) => used.add(r));
+      const h = el("div", "wk-era");
+      h.appendChild(el("h3", null, era.name));
+      if (era.description) h.appendChild(el("p", null, era.description));
+      listEl.appendChild(h);
+      group.forEach((r) => listEl.appendChild(buildCard(r)));
+    });
+    items.filter((r) => !used.has(r)).forEach((r) => listEl.appendChild(buildCard(r)));
   }
 
   function render() {
@@ -235,11 +384,12 @@
     }
     emptyEl.hidden = true;
     renderHead(s);
-    const releases = [...s.releases].sort(sorters[state.sort]);
+    updateSortOptions(s);
+    const items = [...s.items].sort(sorters[state.sort]);
     listEl.innerHTML = "";
     listEl.className = state.view === "table" ? "wk-list wk-list-table" : "wk-list";
-    if (state.view === "table") listEl.appendChild(buildTable(releases));
-    else releases.forEach((r) => listEl.appendChild(buildCard(r)));
+    if (state.view === "table") listEl.appendChild(buildTable(items));
+    else appendCards(s, items);
   }
 
   sortEl.addEventListener("change", () => {
@@ -261,13 +411,13 @@
         index.files.map(async (name) => {
           try {
             const res = await fetch("whiskey_information/" + encodeURIComponent(name));
-            return res.ok ? await res.json() : null;
+            return res.ok ? normalize(await res.json()) : null;
           } catch (e) {
             return null;
           }
         })
       );
-      state.series = loaded.filter((d) => d && Array.isArray(d.releases));
+      state.series = loaded.filter(Boolean);
     } catch (e) {
       state.series = [];
     }

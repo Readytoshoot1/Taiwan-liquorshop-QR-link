@@ -18,11 +18,13 @@ for path in sorted(folder.glob("*.json")):
     except json.JSONDecodeError as e:
         print(f"JSON 문법 오류, 건너뜀: {path.name} ({e})")
         continue
-    if not isinstance(data.get("releases"), list):
-        print(f"'releases' 목록이 없어 건너뜀: {path.name}")
+    items = data.get("releases") if isinstance(data.get("releases"), list) else data.get("batches")
+    if not isinstance(items, list):
+        print(f"'releases' 또는 'batches' 목록이 없어 건너뜀: {path.name}")
         continue
     files.append(path.name)
-    print(f"  {path.name}: {data.get('series_ko') or data.get('series')} · {len(data['releases'])}개 배치")
+    title = data.get("series_ko") or data.get("series") or (data.get("metadata") or {}).get("title")
+    print(f"  {path.name}: {title} · {len(items)}개 배치")
 
 (folder / "index.json").write_text(
     json.dumps({"files": files}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"

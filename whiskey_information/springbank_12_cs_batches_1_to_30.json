@@ -1,0 +1,583 @@
+{
+  "metadata": {
+    "title": "스프링뱅크 12년 CS (Cask Strength) 배치 1~30 총정리",
+    "title_en": "Springbank 12 Year Old Cask Strength — Batches 1 to 30",
+    "distillery": "Springbank",
+    "region": "Campbeltown, Scotland",
+    "age_statement": 12,
+    "natural_colour": true,
+    "non_chill_filtered": true,
+    "total_batches": 30,
+    "year_range": "2010-2026",
+    "last_verified": "2026-12-28",
+    "notes": [
+      "Batch 1~11 초기 배치들은 라벨에 정확한 캐스크 비율이 표기되지 않은 경우가 많아, 표기된 캐스크 구성은 커뮤니티 및 출시 당시 자료 기반의 참고치입니다.",
+      "이전 이미지 표에서 발생한 오타 및 Batch 23(2021년·버번 100% 오기) 등의 오류를 검증 및 수정하여 반영했습니다."
+    ]
+  },
+  "eras": [
+    {
+      "id": "early_sherry",
+      "name": "초기 배치 (Batch 1~11, 2010~2015)",
+      "description": "라벨에 정확한 캐스크 비율이 미표기된 경우가 많으나, 전반적으로 셰리 캐스크 비중이 높은 클래식 스타일의 시기"
+    },
+    {
+      "id": "sherry_70_30",
+      "name": "중기 황금기 (Batch 12~18, 2016~2019)",
+      "description": "라벨에 캐스크 비율이 명확히 공개되며 '셰리 70% / 버번 30%' 공식이 고정적으로 유지된 시기"
+    },
+    {
+      "id": "bourbon_shift_and_experiments",
+      "name": "전환기 및 블렌딩 실험 (Batch 19~27, 2019~2025)",
+      "description": "버번 캐스크 비중이 역전되고, 버건디·포트(Batch 21) 및 럼 캐스크(Batch 26~27) 등 다양한 블렌딩 시도가 이어진 시기"
+    },
+    {
+      "id": "single_cask_type",
+      "name": "단일 캐스크 타입 전환 (Batch 28~30, 2025~2026)",
+      "description": "블렌딩 대신 100% 버번(Batch 28~29)과 100% 셰리(Batch 30) 등 단일 캐스크 타입의 개성을 극대화한 최근 시기"
+    }
+  ],
+  "batches": [
+    {
+      "batch": 1,
+      "batch_label": "Batch 1",
+      "release_year": 2010,
+      "bottling_month": null,
+      "abv": 54.6,
+      "abv_display": "54.6%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 100%)",
+      "casks": {
+        "sherry": 100
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "시리즈의 첫 출시작. 묵직한 셰리 영향력과 피트의 클래식한 조화가 돋보임.",
+      "highlights": [
+        "첫 출시"
+      ]
+    },
+    {
+      "batch": 2,
+      "batch_label": "Batch 2",
+      "release_year": 2011,
+      "bottling_month": null,
+      "abv": 58.5,
+      "abv_display": "58.5%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 100%)",
+      "casks": {
+        "sherry": 100
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "역대 배치 중 최고 도수(Batch 30과 타이). 강렬한 스파이스와 피트, 묵직한 오크 캐릭터.",
+      "highlights": [
+        "역대 최고 도수 타이"
+      ]
+    },
+    {
+      "batch": 3,
+      "batch_label": "Batch 3",
+      "release_year": 2011,
+      "bottling_month": null,
+      "abv": 55.3,
+      "abv_display": "55.3%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 100%)",
+      "casks": {
+        "sherry": 100
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "묵직한 셰리의 단맛과 캠벨타운 특유의 짭짤한 해풍, 오일리한 질감이 조화로움.",
+      "highlights": []
+    },
+    {
+      "batch": 4,
+      "batch_label": "Batch 4",
+      "release_year": 2012,
+      "bottling_month": null,
+      "abv": 53.1,
+      "abv_display": "53.1%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 100%)",
+      "casks": {
+        "sherry": 100
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "리필 셰리의 부드러운 과실향과 은은한 스모키함, 묵직한 펑키함이 살아있음.",
+      "highlights": []
+    },
+    {
+      "batch": 5,
+      "batch_label": "Batch 5",
+      "release_year": 2012,
+      "bottling_month": null,
+      "abv": 52.2,
+      "abv_display": "52.2%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (비율 미표기)",
+      "casks": null,
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "비교적 부드러운 도수. 견과류, 카라멜, 다크 초콜릿과 균형 잡힌 피트감.",
+      "highlights": []
+    },
+    {
+      "batch": 6,
+      "batch_label": "Batch 6",
+      "release_year": 2013,
+      "bottling_month": null,
+      "abv": 53.1,
+      "abv_display": "53.1%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 70% / 버번 30%)",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "진한 셰리 톤과 몰트·과실의 밸런스, 스파이시한 피니시가 특징.",
+      "highlights": []
+    },
+    {
+      "batch": 7,
+      "batch_label": "Batch 7",
+      "release_year": 2013,
+      "bottling_month": null,
+      "abv": 50.3,
+      "abv_display": "50.3%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 70% / 버번 30%)",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "역대 배치 중 가장 낮은 도수. 알코올 자극이 적고 부드러워 마시기 편한 스타일.",
+      "highlights": [
+        "역대 최저 도수"
+      ]
+    },
+    {
+      "batch": 8,
+      "batch_label": "Batch 8",
+      "release_year": 2014,
+      "bottling_month": null,
+      "abv": 52.3,
+      "abv_display": "52.3%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 70% / 버번 30%)",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "셰리의 단맛과 해풍의 짠맛, 균형 잡힌 피트감이 돋보이는 밸런스.",
+      "highlights": []
+    },
+    {
+      "batch": 9,
+      "batch_label": "Batch 9",
+      "release_year": 2014,
+      "bottling_month": null,
+      "abv": 54.3,
+      "abv_display": "54.3%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 70% / 버번 30%)",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "짙은 건포도, 가죽, 스모키한 뉘앙스와 묵직한 바디감.",
+      "highlights": []
+    },
+    {
+      "batch": 10,
+      "batch_label": "Batch 10",
+      "release_year": 2015,
+      "bottling_month": null,
+      "abv": 53.2,
+      "abv_display": "53.2%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 70% / 버번 30%)",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "달콤한 몰트와 셰리 풍미에 은은한 흙내음(Earthy)이 어우러짐.",
+      "highlights": []
+    },
+    {
+      "batch": 11,
+      "batch_label": "Batch 11",
+      "release_year": 2015,
+      "bottling_month": null,
+      "abv": 53.8,
+      "abv_display": "53.8%",
+      "era_id": "early_sherry",
+      "cask_summary": "셰리 중심 (추정: 셰리 70% / 버번 30%)",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": false,
+      "summary": "초콜릿, 오렌지 껍질의 풍미와 깔끔하고 드라이한 피니시.",
+      "highlights": []
+    },
+    {
+      "batch": 12,
+      "batch_label": "Batch 12",
+      "release_year": 2016,
+      "bottling_month": null,
+      "abv": 54.1,
+      "abv_display": "54.1%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "라벨 캐스크 비율 공개 및 셰리 7:3 공식의 본격적인 시작. 풍부한 과실과 스파이스.",
+      "highlights": [
+        "셰리 70:30 공식 시작"
+      ]
+    },
+    {
+      "batch": 13,
+      "batch_label": "Batch 13",
+      "release_year": 2016,
+      "bottling_month": null,
+      "abv": 56.3,
+      "abv_display": "56.3%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "높은 도수에서 오는 묵직한 바디감과 진한 셰리 톤.",
+      "highlights": []
+    },
+    {
+      "batch": 14,
+      "batch_label": "Batch 14",
+      "release_year": 2017,
+      "bottling_month": null,
+      "abv": 54.2,
+      "abv_display": "54.2%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "다크 초콜릿, 말린 자두의 진한 단맛과 부드러운 피트감.",
+      "highlights": []
+    },
+    {
+      "batch": 15,
+      "batch_label": "Batch 15",
+      "release_year": 2017,
+      "bottling_month": null,
+      "abv": 56.5,
+      "abv_display": "56.5%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "강렬한 셰리 밤(Bomb) 스타일과 짭짤한 해풍의 여운.",
+      "highlights": []
+    },
+    {
+      "batch": 16,
+      "batch_label": "Batch 16",
+      "release_year": 2018,
+      "bottling_month": null,
+      "abv": 56.3,
+      "abv_display": "56.3%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "셰리와 스모키함의 뛰어난 균형감과 높은 완성도로 호평받은 배치.",
+      "highlights": []
+    },
+    {
+      "batch": 17,
+      "batch_label": "Batch 17",
+      "release_year": 2018,
+      "bottling_month": null,
+      "abv": 56.2,
+      "abv_display": "56.2%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "흑설탕, 에스프레소, 짙은 오크 풍미와 해풍의 조화.",
+      "highlights": []
+    },
+    {
+      "batch": 18,
+      "batch_label": "Batch 18",
+      "release_year": 2019,
+      "bottling_month": null,
+      "abv": 54.8,
+      "abv_display": "54.8%",
+      "era_id": "sherry_70_30",
+      "cask_summary": "셰리 70% / 버번 30%",
+      "casks": {
+        "sherry": 70,
+        "bourbon": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "셰리 중심 시기의 마지막 배치. 묵직하고 달콤한 전통적 스타일.",
+      "highlights": [
+        "셰리 70:30 마지막 배치"
+      ]
+    },
+    {
+      "batch": 19,
+      "batch_label": "Batch 19",
+      "release_year": 2019,
+      "bottling_month": null,
+      "abv": 57.1,
+      "abv_display": "57.1%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 65% / 셰리 35%",
+      "casks": {
+        "bourbon": 65,
+        "sherry": 35
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "버번 중심 체제로의 첫 전환. 바닐라와 시트러스, 직관적인 몰트 풍미 강조.",
+      "highlights": [
+        "버번 중심 전환"
+      ]
+    },
+    {
+      "batch": 20,
+      "batch_label": "Batch 20",
+      "release_year": 2020,
+      "bottling_month": null,
+      "abv": 55.3,
+      "abv_display": "55.3%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 65% / 셰리 35%",
+      "casks": {
+        "bourbon": 65,
+        "sherry": 35
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "화사한 열대과일, 꿀, 캠벨타운 특유의 펑키함이 어우러진 스타일.",
+      "highlights": []
+    },
+    {
+      "batch": 21,
+      "batch_label": "Batch 21",
+      "release_year": 2020,
+      "bottling_month": null,
+      "abv": 56.1,
+      "abv_display": "56.1%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 45% / 셰리 45% / 버건디 5% / 포트 5%",
+      "casks": {
+        "bourbon": 45,
+        "sherry": 45,
+        "burgundy": 5,
+        "port": 5
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "4가지 캐스크가 조합된 복합미. 베리류 과실향과 우아한 밸런스로 인기가 높음.",
+      "highlights": [
+        "4종 캐스크 블렌딩"
+      ]
+    },
+    {
+      "batch": 22,
+      "batch_label": "Batch 22",
+      "release_year": 2021,
+      "bottling_month": null,
+      "abv": 55.4,
+      "abv_display": "55.4%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 50% / 셰리 50%",
+      "casks": {
+        "bourbon": 50,
+        "sherry": 50
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "반반 비율의 정석적인 밸런스. 달콤함과 스모키함의 안정적인 조화.",
+      "highlights": [
+        "버번·셰리 50:50"
+      ]
+    },
+    {
+      "batch": 23,
+      "batch_label": "Batch 23",
+      "release_year": 2022,
+      "bottling_month": null,
+      "abv": 55.9,
+      "abv_display": "55.9%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 65% / 셰리 35%",
+      "casks": {
+        "bourbon": 65,
+        "sherry": 35
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "청사과, 레몬 같은 산뜻한 과실향과 짭짤한 해풍, 깔끔한 피트감.",
+      "highlights": []
+    },
+    {
+      "batch": 24,
+      "batch_label": "Batch 24",
+      "release_year": 2023,
+      "bottling_month": null,
+      "abv": 54.1,
+      "abv_display": "54.1%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 60% / 셰리 40%",
+      "casks": {
+        "bourbon": 60,
+        "sherry": 40
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "복숭아·사과 같은 신선한 과실향과 해풍, 은은한 스모키함이 어우러진 균형 잡힌 스타일.",
+      "highlights": []
+    },
+    {
+      "batch": 25,
+      "batch_label": "Batch 25",
+      "release_year": 2024,
+      "bottling_month": null,
+      "abv": 57.2,
+      "abv_display": "57.2%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 70% / 셰리 30%",
+      "casks": {
+        "bourbon": 70,
+        "sherry": 30
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "단맛보다는 몰티함, 흙내음, 디젤·인더스트리얼 펑크와 오일리한 질감이 강하게 드러남.",
+      "highlights": []
+    },
+    {
+      "batch": 26,
+      "batch_label": "Batch 26",
+      "release_year": 2024,
+      "bottling_month": null,
+      "abv": 56.2,
+      "abv_display": "56.2%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 60% / 셰리 35% / 럼 5%",
+      "casks": {
+        "bourbon": 60,
+        "sherry": 35,
+        "rum": 5
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "럼 캐스크가 소량 추가되어 구운 파인애플·사탕수수의 달콤함과 짙은 스모키함이 공존하는 묵직한 바디.",
+      "highlights": [
+        "럼 캐스크 블렌딩"
+      ]
+    },
+    {
+      "batch": 27,
+      "batch_label": "Batch 27",
+      "release_year": 2025,
+      "bottling_month": null,
+      "abv": 55.9,
+      "abv_display": "55.9%",
+      "era_id": "bourbon_shift_and_experiments",
+      "cask_summary": "버번 60% / 셰리 35% / 럼 5%",
+      "casks": {
+        "bourbon": 60,
+        "sherry": 35,
+        "rum": 5
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "Batch 26과 동일한 구성이지만 베리류, 복숭아, 망고 등 과실미가 훨씬 풍부하고 크리미하며 우아한 밸런스로 호평.",
+      "highlights": [
+        "럼 캐스크 블렌딩"
+      ]
+    },
+    {
+      "batch": 28,
+      "batch_label": "Batch 28",
+      "release_year": 2025,
+      "bottling_month": "2025-09",
+      "abv": 55.5,
+      "abv_display": "55.5%",
+      "era_id": "single_cask_type",
+      "cask_summary": "버번 100%",
+      "casks": {
+        "bourbon": 100
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "셰리를 배제하고 원액 본연의 펑키함과 직관적인 스모키·스파이시 캐릭터를 살린 드라이한 스타일.",
+      "tasting_notes": {
+        "nose": "버터스카치, 바닐라, 몰트, 우드 스모크, 왁시한 레몬 껍질, 흙내음(더네지 펑크)",
+        "palate": "풀바디, 뚜렷한 피트와 스모크, 후추·칠리 스파이스, 솔티드 카라멜",
+        "finish": "비교적 드라이함, 석탄·그을음·우드 스모크, 자몽, 짭짤한 프레첼"
+      },
+      "highlights": [
+        "버번 100%"
+      ]
+    },
+    {
+      "batch": 29,
+      "batch_label": "Batch 29",
+      "release_year": 2026,
+      "bottling_month": "2026-01",
+      "abv": 56.6,
+      "abv_display": "56.6%",
+      "era_id": "single_cask_type",
+      "cask_summary": "버번 100%",
+      "casks": {
+        "bourbon": 100
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "높은 도수 대비 알코올 통합이 뛰어나며 오렌지·라임 시트러스, 크리미한 질감과 선명한 염분감이 돋보이는 균형 잡힌 스타일.",
+      "tasting_notes": {
+        "nose": "스모크드 오렌지 비스킷, 리몬첼로·라임, 마지팬, 아몬드, 휘핑크림, 슈가파우더",
+        "palate": "풀바디지만 부드럽고 크리미함, 뛰어난 알코올 통합, 라임 주스, 화이트 초콜릿, 바닐라",
+        "finish": "중장기 피니시, 은은한 카라멜 단맛, 쓴맛 없이 깔끔하고 부드러운 마무리"
+      },
+      "highlights": [
+        "버번 100%"
+      ]
+    },
+    {
+      "batch": 30,
+      "batch_label": "Batch 30",
+      "release_year": 2026,
+      "bottling_month": "2026-08",
+      "abv": 58.5,
+      "abv_display": "58.5%",
+      "era_id": "single_cask_type",
+      "cask_summary": "셰리 100%",
+      "casks": {
+        "sherry": 100
+      },
+      "cask_ratio_confirmed_on_label": true,
+      "summary": "Batch 2와 역대 최고 도수 타이(58.5%)이자 파격적인 100% 셰리 숙성. 건포도, 대추야자, 브리오슈, 토피의 진한 단맛에 스모키함과 짭짤한 여운이 어우러짐.",
+      "highlights": [
+        "셰리 100%",
+        "역대 최고 도수 타이"
+      ]
+    }
+  ]
+}
