@@ -95,7 +95,68 @@
     };
   }
 
+  // (4) meta + identification_flow[] + generations[] (맥캘란 그랑리제르바처럼 판 구분 가이드)
+  function normalizeGuide(d) {
+    const m = d.meta || {};
+    const src = m.source_video || {};
+    const specs = m.specs_from_label || {};
+    const priceUnit = m.price_currency || "";
+    const groups = d.generations.map((g) => ({
+      name: g.korean_generation,
+      evaluation: g.evaluation || null,
+      editions: (g.taiwan_editions || []).map((e) => {
+        const id = e.identification || {};
+        const details = [
+          ["제품명 줄 수", id.back_label_product_name_lines ? `${id.back_label_product_name_lines}줄` : null],
+          ["병목 로고", id.neck_logo_position],
+          ["'12' 앞 한자", id.chinese_chars_before_12],
+          ["리사이클링 표시", id.recycling_mark_position_rule],
+          ["집 모양 그림", id.top_house_illustration_rule],
+          ["뒷면 문구", id.back_label_product_name_text],
+        ].filter((x) => x[1]);
+        const above = /이상/.test(e.price_note || "");
+        return {
+          group: g.korean_generation,
+          name: e.edition_name,
+          standard: e.is_standard_korean_mapping,
+          mappingNote: e.mapping_note,
+          price: e.estimated_taiwan_price_twd,
+          priceText: e.estimated_taiwan_price_twd
+            ? `${priceUnit} ${e.estimated_taiwan_price_twd.toLocaleString("ko-KR")} ${above ? "이상(추정)" : "이하"}`
+            : null,
+          priceNote: e.price_note,
+          rule: id.summary_rule,
+          details,
+          characteristics: e.characteristics || [],
+          evaluation: g.evaluation || null,
+        };
+      }),
+    }));
+    const history = [m.classification_overview, m.price_reference_note].filter(Boolean);
+    return {
+      kind: "guide",
+      title: m.product_name,
+      tabLabel: m.tab_label || String(m.product_name || "").replace(/\s*\(.*\)\s*$/, ""),
+      subtitle: "",
+      chips: [
+        ["도수", specs.abv],
+        ["용량", specs.volume],
+        ["시세 기준", priceUnit],
+        ["영상 게시", src.publish_date],
+      ],
+      source: src.url ? { title: src.title, channel: src.channel, url: src.url, date: src.publish_date } : null,
+      history,
+      disclaimers: [],
+      sections: [],
+      eras: [],
+      items: [],
+      flow: d.identification_flow || [],
+      groups,
+    };
+  }
+
   function normalize(d) {
+    if (Array.isArray(d.generations) && Array.isArray(d.identification_flow)) return normalizeGuide(d);
     if (d.meta && Array.isArray(d.releases)) return normalizeMeta(d);
     if (Array.isArray(d.releases)) {
       return {
@@ -389,6 +450,162 @@
     return wrap;
   }
 
+  // ---- 판 구분 가이드 ----
+  function evalClass(ev) {
+    if (!ev) return "";
+    if (ev.recommended_for_drinking) return "wk-eval-good";
+    return /강력/.test(ev.recommendation_label || "") ? "wk-eval-bad" : "wk-eval-warn";
+  }
+
+  function allEditions(s) {
+    return s.groups.flatMap((g) => g.editions);
+  }
+
+  function buildFlow(s) {
+    const box = el("section", "wk-flow");
+    box.appendChild(el("h3", null, "어떤 판인지 구분하기"));
+    const st = s._flow || (s._flow = { trail: [], step: s.flow[0]?.step, result: null });
+
+    st.trail.forEach((t) => {
+      const row = el("p", "wk-flow-trail");
+      row.appendChild(el("span", "wk-flow-q", t.question));
+      row.appendChild(document.createTextNode(" → "));
+      row.appendChild(el("strong", null, t.answer));
+      box.appendChild(row);
+    });
+
+    const reset = () => {
+      s._flow = null;
+      render();
+    };
+
+    if (st.result) {
+      const res = el("div", "wk-flow-result");
+      res.appendChild(el("p", "wk-flow-result-title", st.result));
+      const hit = allEditions(s).find((e) => st.result.includes(e.name));
+      if (hit) {
+        const line = [hit.priceText ? `시세 ${hit.priceText}` : null, hit.evaluation?.recommendation_label].filter(Boolean).join(" · ");
+        if (line) res.appendChild(el("p", "wk-flow-result-sub", line));
+        if (hit.evaluation?.summary) res.appendChild(el("p", "wk-flow-result-sub", hit.evaluation.summary));
+      }
+      box.appendChild(res);
+    } else {
+      const step = s.flow.find((x) => x.step === st.step);
+      if (step) {
+        box.appendChild(el("p", "wk-flow-step", `STEP ${step.step} · ${step.target}`));
+        box.appendChild(el("p", "wk-flow-check", step.check_point));
+        const btns = el("div", "wk-flow-btns");
+        step.branches.forEach((br) => {
+          const b = el("button", "wk-flow-btn", br.condition);
+          b.type = "button";
+          b.title = br.result || "";
+          b.addEventListener("click", () => {
+            st.trail.push({ question: step.check_point, answer: br.condition });
+            if (br.next_step) st.step = br.next_step;
+            else st.result = br.result;
+            render();
+          });
+          btns.appendChild(b);
+        });
+        box.appendChild(btns);
+      }
+    }
+
+    if (st.trail.length) {
+      const b = el("button", "wk-flow-reset", "처음부터 다시");
+      b.type = "button";
+      b.addEventListener("click", reset);
+      box.appendChild(b);
+    }
+    return box;
+  }
+
+  function evalBadge(ev) {
+    return ev && ev.recommendation_label ? el("span", "wk-eval " + evalClass(ev), ev.recommendation_label) : null;
+  }
+
+  function buildGuideCard(e) {
+    const card = el("article", "wk-card");
+    const top = el("div", "wk-card-top");
+    top.appendChild(el("h3", "wk-card-title", e.name));
+    const badge = evalBadge(e.evaluation);
+    if (badge) top.appendChild(badge);
+    card.appendChild(top);
+
+    const chips = el("div", "wk-chips");
+    chips.appendChild(chip("한국", e.group));
+    if (e.priceText) chips.appendChild(chip("시세", e.priceText));
+    card.appendChild(chips);
+
+    if (e.mappingNote) card.appendChild(el("p", "wk-note", e.mappingNote));
+    if (e.rule) card.appendChild(el("p", "wk-review", e.rule));
+
+    e.details.forEach(([label, value]) => {
+      const p = el("p", "wk-line");
+      p.appendChild(el("span", "wk-line-label wk-line-label-wide", label));
+      p.appendChild(document.createTextNode(value));
+      card.appendChild(p);
+    });
+
+    if (e.characteristics.length) {
+      const ul = el("ul", "wk-chars");
+      e.characteristics.forEach((t) => ul.appendChild(el("li", null, t)));
+      card.appendChild(ul);
+    }
+    if (e.priceNote) card.appendChild(el("p", "wk-verify", e.priceNote));
+    return card;
+  }
+
+  function buildGuideTable(s) {
+    const cols = ["한국 세대", "대만 판", "시세(TWD)", "평가", "구분 포인트", "특징"];
+    const wrap = el("div", "wk-table-wrap");
+    const table = el("table", "wk-table");
+    const head = el("tr");
+    cols.forEach((c) => head.appendChild(el("th", null, c)));
+    table.appendChild(el("thead")).appendChild(head);
+    const body = el("tbody");
+    allEditions(s).forEach((e) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", null, e.group));
+      tr.appendChild(el("td", null, e.name));
+      tr.appendChild(el("td", "wk-td-ppm", e.priceText ? e.priceText.replace(/^\S+\s/, "") : "-"));
+      const ev = el("td");
+      const badge = evalBadge(e.evaluation);
+      if (badge) ev.appendChild(badge);
+      tr.appendChild(ev);
+      tr.appendChild(el("td", "wk-td-wrap", e.rule || "-"));
+      tr.appendChild(el("td", "wk-td-wrap", e.characteristics.join(" / ") || "-"));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function renderGuide(s) {
+    listEl.innerHTML = "";
+    listEl.className = "wk-list wk-guide";
+    listEl.appendChild(buildFlow(s));
+    if (state.view === "table") {
+      listEl.className = "wk-list wk-list-table wk-guide";
+      listEl.appendChild(buildGuideTable(s));
+      return;
+    }
+    s.groups.forEach((g) => {
+      const h = el("div", "wk-era");
+      const t = el("h3", null, g.name);
+      const badge = evalBadge(g.evaluation);
+      if (badge) {
+        t.appendChild(document.createTextNode(" "));
+        t.appendChild(badge);
+      }
+      h.appendChild(t);
+      if (g.evaluation?.summary) h.appendChild(el("p", null, g.evaluation.summary));
+      listEl.appendChild(h);
+      g.editions.forEach((e) => listEl.appendChild(buildGuideCard(e)));
+    });
+  }
+
   function renderSeriesTabs() {
     seriesTabsEl.innerHTML = "";
     seriesTabsEl.hidden = state.series.length <= 1;
@@ -413,6 +630,14 @@
       if (value) meta.appendChild(chip(label, String(value)));
     });
     headEl.appendChild(meta);
+
+    if (s.source) {
+      const a = el("a", "wk-source", `출처: ${s.source.channel || "영상"} · ${s.source.title || s.source.url} ↗`);
+      a.href = s.source.url.replace(/^http:/, "https:");
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      headEl.appendChild(a);
+    }
 
     if (s.history.length) {
       const d = el("details", "wk-history");
@@ -490,6 +715,11 @@
     }
     emptyEl.hidden = true;
     renderHead(s);
+    sortEl.hidden = s.kind === "guide";
+    if (s.kind === "guide") {
+      renderGuide(s);
+      return;
+    }
     updateSortOptions(s);
     const items = [...s.items].sort(sorters[state.sort]);
     listEl.innerHTML = "";

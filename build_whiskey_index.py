@@ -18,13 +18,21 @@ for path in sorted(folder.glob("*.json")):
     except json.JSONDecodeError as e:
         print(f"JSON 문법 오류, 건너뜀: {path.name} ({e})")
         continue
-    items = data.get("releases") if isinstance(data.get("releases"), list) else data.get("batches")
+    meta = data.get("meta") or data.get("metadata") or {}
+    if isinstance(data.get("generations"), list) and isinstance(data.get("identification_flow"), list):
+        items = [e for g in data["generations"] for e in g.get("taiwan_editions", [])]
+        kind = "구분 가이드"
+    else:
+        items = data.get("releases") if isinstance(data.get("releases"), list) else data.get("batches")
+        kind = "배치"
     if not isinstance(items, list):
-        print(f"'releases' 또는 'batches' 목록이 없어 건너뜀: {path.name}")
+        print(f"'releases', 'batches' 또는 'generations'+'identification_flow' 목록이 없어 건너뜀: {path.name}")
         continue
     files.append(path.name)
-    title = data.get("series_ko") or data.get("series") or (data.get("metadata") or {}).get("title")
-    print(f"  {path.name}: {title} · {len(items)}개 배치")
+    title = (
+        data.get("series_ko") or data.get("series") or meta.get("title_ko") or meta.get("title") or meta.get("product_name")
+    )
+    print(f"  {path.name}: {title} · {len(items)}개 ({kind})")
 
 (folder / "index.json").write_text(
     json.dumps({"files": files}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"

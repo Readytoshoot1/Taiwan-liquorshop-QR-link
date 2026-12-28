@@ -1,5 +1,6 @@
 {
   "files": [
+    "GranReserva_generation.json",
     "octomore_releases.json",
     "springbank_12_cs_batches_1_to_30.json",
     "springbank_local_barley_releases.json"

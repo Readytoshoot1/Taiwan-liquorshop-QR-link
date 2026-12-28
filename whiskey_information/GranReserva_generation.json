@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "product_name": "맥캘란 12년 그랑리제르바 (The Macallan 12 Years Old Gran Reserva)",
+    "specs_from_label": {
+      "abv": "45.6%",
+      "volume": "0.7L"
+    },
+    "source_video": {
+      "title": "맥캘란 12년 그랑리제르바 대만1판~6판 구분법",
+      "channel": "안주남(ANJUNAM)",
+      "publish_date": "2025-11-11",
+      "url": "http://www.youtube.com/watch?v=ax0sIydtdjQ"
+    },
+    "classification_overview": "한국에서는 통상 1세대~4세대로 구분하고 대만에서는 1판~6판으로 구분함. 대만 1판은 굳이 분류하자면 1세대에 해당하지만 대만 현지 리쿼샵에서도 거의 볼 수 없을 정도로 구하기 어려워, 비교적 구할 수 있는 대만 2판을 한국 1세대로 매칭하는 것이 일반적임.",
+    "price_currency": "TWD",
+    "price_reference_note": "영상 제작자가 판단한 대만 기준 시세이며, 제시된 가격 이하로 구매하면 유리함."
+  },
+  "identification_flow": [
+    {
+      "step": 1,
+      "target": "전체 (대만 1판~6판)",
+      "check_point": "뒷면 라벨 제품명 줄 수",
+      "branches": [
+        {
+          "condition": "제품명이 2줄로 적혀 있음",
+          "next_step": 2,
+          "result": "대만 1판, 2판, 3판 중 하나"
+        },
+        {
+          "condition": "제품명이 1줄로 적혀 있음",
+          "next_step": 4,
+          "result": "대만 4판, 5판, 6판 중 하나"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "target": "제품명이 2줄인 경우 (대만 1~3판)",
+      "check_point": "병목(캡슐) 로고 위치",
+      "branches": [
+        {
+          "condition": "로고가 절취선 바로 아래에 위치",
+          "next_step": 3,
+          "result": "대만 1판 또는 2판"
+        },
+        {
+          "condition": "로고가 병목 중간에 위치",
+          "next_step": null,
+          "result": "대만 3판 (한국 2세대) 확정"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "target": "병목 로고가 절취선 바로 아래인 경우 (대만 1·2판)",
+      "check_point": "뒷면 라벨 숫자 '12' 앞의 한자 두 글자",
+      "branches": [
+        {
+          "condition": "精選 (정선)",
+          "next_step": null,
+          "result": "대만 1판 (굳이 분류 시 1세대) 확정"
+        },
+        {
+          "condition": "紫鑽 (자찬)",
+          "next_step": null,
+          "result": "대만 2판 (한국 1세대) 확정"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "target": "제품명이 1줄인 경우 (대만 4~6판)",
+      "check_point": "뒷면 라벨 리사이클링 표시 위치",
+      "branches": [
+        {
+          "condition": "리사이클링 표시가 상단에 위치",
+          "next_step": 5,
+          "result": "대만 4판 또는 5판 (한국 3세대)"
+        },
+        {
+          "condition": "리사이클링 표시가 하단에 위치",
+          "next_step": null,
+          "result": "대만 6판 (한국 4세대) 확정"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "target": "리사이클링 표시가 상단인 경우 (대만 4·5판)",
+      "check_point": "뒷면 라벨 최상단 집 모양 일러스트",
+      "branches": [
+        {
+          "condition": "집 모양에 나무 그림이 없음",
+          "next_step": null,
+          "result": "대만 4판 (한국 3세대) 확정"
+        },
+        {
+          "condition": "집과 나무가 함께 그려져 있음",
+          "next_step": null,
+          "result": "대만 5판 (한국 3세대) 확정"
+        }
+      ]
+    }
+  ],
+  "generations": [
+    {
+      "korean_generation": "1세대",
+      "taiwan_editions": [
+        {
+          "edition_name": "대만 1판",
+          "is_standard_korean_mapping": false,
+          "mapping_note": "비교표상 한국 세대 칸은 공란이나, 굳이 구분하면 1세대에 해당함. 구하기 매우 어려워 통상 2판을 한국 1세대로 분류함.",
+          "identification": {
+            "summary_rule": "뒷면 제품명 2줄 + 병목 로고가 절취선 바로 아래 + '12' 앞 한자가 '精選(정선)'",
+            "back_label_product_name_lines": 2,
+            "neck_logo_position": "절취선 바로 아래",
+            "chinese_chars_before_12": "精選 (정선)",
+            "back_label_product_name_text": "麥卡倫精選 12 年純麥蘇格蘭威士忌 / 精選系列 (GRAN RESERVA)",
+            "recycling_mark_position_rule": null,
+            "top_house_illustration_rule": null
+          },
+          "estimated_taiwan_price_twd": 25000,
+          "price_note": "제작자가 리쿼샵에서 본 적이 없어 정확한 가격은 알기 어려우나 최소 25,000 TWD 이상으로 추정",
+          "characteristics": [
+            "대만 내에서도 구하기 매우 힘들어 현지 리쿼샵에서는 거의 보기 어려움",
+            "대만 내 희소성이 매우 높음",
+            "만약 1판을 2판 가격으로 구매할 기회가 있다면 즉시 구매 권장"
+          ]
+        },
+        {
+          "edition_name": "대만 2판",
+          "is_standard_korean_mapping": true,
+          "mapping_note": "한국 기준 표준 1세대",
+          "identification": {
+            "summary_rule": "뒷면 제품명 2줄 + 병목 로고가 절취선 바로 아래 + '12' 앞 한자가 '紫鑽(자찬)'",
+            "back_label_product_name_lines": 2,
+            "neck_logo_position": "절취선 바로 아래",
+            "chinese_chars_before_12": "紫鑽 (자찬)",
+            "back_label_product_name_text": "麥卡倫紫鑽 12 年純麥蘇格蘭威士忌 / 精選系列 (GRAN RESERVA)",
+            "recycling_mark_position_rule": null,
+            "top_house_illustration_rule": null
+          },
+          "estimated_taiwan_price_twd": 20000,
+          "price_note": "20,000 TWD 이하로 구매 시 유리",
+          "characteristics": [
+            "구하기 힘든 1판보다 비교적 유통되어 한국에서 통상 1세대로 기준 삼는 버전",
+            "음용 목적으로 구매 시 2세대와 함께 추천됨"
+          ]
+        }
+      ],
+      "evaluation": {
+        "recommended_for_drinking": true,
+        "recommendation_label": "추천",
+        "summary": "컬렉션 용도가 아닌 마실 용도라면 2세대와 함께 구매를 추천하는 세대."
+      }
+    },
+    {
+      "korean_generation": "2세대",
+      "taiwan_editions": [
+        {
+          "edition_name": "대만 3판",
+          "is_standard_korean_mapping": true,
+          "mapping_note": "한국 기준 표준 2세대",
+          "identification": {
+            "summary_rule": "뒷면 제품명 2줄 + 병목 로고가 병목 중간에 위치",
+            "back_label_product_name_lines": 2,
+            "neck_logo_position": "병목 중간",
+            "chinese_chars_before_12": null,
+            "back_label_product_name_text": null,
+            "recycling_mark_position_rule": null,
+            "top_house_illustration_rule": null
+          },
+          "estimated_taiwan_price_twd": 18000,
+          "price_note": "18,000 TWD 이하로 구매 시 유리",
+          "characteristics": [
+            "뒷면 제품명은 1·2판과 동일하게 2줄이지만 병목 로고 위치가 중간으로 내려와 구분됨",
+            "1세대와 함께 음용 목적 구매 시 추천되는 세대"
+          ]
+        }
+      ],
+      "evaluation": {
+        "recommended_for_drinking": true,
+        "recommendation_label": "추천",
+        "summary": "컬렉션 용도가 아닌 마실 용도라면 1세대와 함께 구매를 추천하는 세대."
+      }
+    },
+    {
+      "korean_generation": "3세대",
+      "taiwan_editions": [
+        {
+          "edition_name": "대만 4판",
+          "is_standard_korean_mapping": true,
+          "mapping_note": "한국 기준 3세대 (대만 4판·5판 통합)",
+          "identification": {
+            "summary_rule": "뒷면 제품명 1줄 + 리사이클링 표시 상단 + 최상단 집 모양에 나무 그림 없음",
+            "back_label_product_name_lines": 1,
+            "neck_logo_position": null,
+            "chinese_chars_before_12": null,
+            "back_label_product_name_text": "麥卡倫紫鑽12年單一麥芽蘇格蘭威士忌",
+            "recycling_mark_position_rule": "상단",
+            "top_house_illustration_rule": "집 모양에 나무 그림 없음"
+          },
+          "estimated_taiwan_price_twd": 15000,
+          "price_note": "15,000 TWD 이하로 구매 시 유리 (4판과 5판 간 가격 차이 거의 없음)",
+          "characteristics": [
+            "4판부터 뒷면 라벨 제품명이 1줄로 표기됨",
+            "대만에서는 4판과 5판을 구분하지만 실질적인 큰 의미나 가격 차이는 거의 없음"
+          ]
+        },
+        {
+          "edition_name": "대만 5판",
+          "is_standard_korean_mapping": true,
+          "mapping_note": "한국 기준 3세대 (대만 4판·5판 통합)",
+          "identification": {
+            "summary_rule": "뒷면 제품명 1줄 + 리사이클링 표시 상단 + 최상단 집 모양에 나무 그림 함께 있음",
+            "back_label_product_name_lines": 1,
+            "neck_logo_position": null,
+            "chinese_chars_before_12": null,
+            "back_label_product_name_text": "麥卡倫紫鑽12年單一麥芽蘇格蘭威士忌",
+            "recycling_mark_position_rule": "상단",
+            "top_house_illustration_rule": "집과 나무가 함께 그려져 있음"
+          },
+          "estimated_taiwan_price_twd": 15000,
+          "price_note": "15,000 TWD 이하로 구매 시 유리 (4판과 5판 간 가격 차이 거의 없음)",
+          "characteristics": [
+            "4판과 동일하게 제품명 1줄·리사이클링 표시 상단이며 최상단 집 그림에 나무가 추가됨",
+            "대만에서는 4판과 5판을 구분하지만 실질적인 큰 의미나 가격 차이는 거의 없음"
+          ]
+        }
+      ],
+      "evaluation": {
+        "recommended_for_drinking": false,
+        "recommendation_label": "비추천",
+        "summary": "제작자 기준으로 3세대부터는 구매를 추천하지 않음."
+      }
+    },
+    {
+      "korean_generation": "4세대",
+      "taiwan_editions": [
+        {
+          "edition_name": "대만 6판",
+          "is_standard_korean_mapping": true,
+          "mapping_note": "한국 기준 표준 4세대",
+          "identification": {
+            "summary_rule": "뒷면 제품명 1줄 + 리사이클링 표시 하단",
+            "back_label_product_name_lines": 1,
+            "neck_logo_position": null,
+            "chinese_chars_before_12": null,
+            "back_label_product_name_text": "麥卡倫紫鑽12年單一麥芽蘇格蘭威士忌",
+            "recycling_mark_position_rule": "하단",
+            "top_house_illustration_rule": null
+          },
+          "estimated_taiwan_price_twd": 12000,
+          "price_note": "12,000 TWD 이하로 구매 시 유리",
+          "characteristics": [
+            "1~3세대와 나란히 비교했을 때 육안으로도 확연히 원액 색이 옅음",
+            "컬렉션 용도가 아니라면 구매 시 크게 후회할 수 있음"
+          ]
+        }
+      ],
+      "evaluation": {
+        "recommended_for_drinking": false,
+        "recommendation_label": "강력 비추천 (컬렉션 용도 제외)",
+        "summary": "육안으로도 색이 확연히 옅으며, 진짜 컬렉션 용도가 아니라면 절대 구매하지 말 것을 권장함."
+      }
+    }
+  ]
+}
