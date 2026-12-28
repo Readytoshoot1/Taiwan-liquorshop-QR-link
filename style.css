@@ -1634,3 +1634,20 @@ body.no-scroll {
     max-width: 12rem;
   }
 }
+
+/* ---- 주류상점 QR 상단 전체 지도 링크 ---- */
+.map-all {
+  margin: 0.9rem 0 0.8rem;
+  text-align: center;
+}
+
+.map-all a {
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
