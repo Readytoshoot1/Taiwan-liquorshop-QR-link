@@ -1,0 +1,392 @@
+{
+  "series": "Springbank Local Barley",
+  "series_ko": "스프링뱅크 로컬발리",
+  "distillery": "Springbank",
+  "region": "Campbeltown, Scotland",
+  "last_updated": "2026-12-28",
+  "data_disclaimer": "위스키베이스(Whiskybase) 평점은 실시간 API 조회 값이 아닌 커뮤니티 및 전문 리뷰 기반 추정 범위입니다. 홈페이지 게시 전 각 항목의 needs_verification 필드와 최신 WB 평점을 확인하는 것을 권장합니다.",
+  "releases": [
+    {
+      "release_number": 1,
+      "rank_10yr": 1,
+      "rank_5yr": null,
+      "bottling_year": 2016,
+      "release_period": "2016",
+      "age_years": 16,
+      "abv": 54.3,
+      "bottle_count": 9000,
+      "barley": {
+        "variety": "Prisma",
+        "farm": "Low Machrimore"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 80
+        },
+        {
+          "type": "Sherry",
+          "percentage": 20
+        }
+      ],
+      "cask_summary_ko": "버번 80% · 셰리 20%",
+      "whiskybase_rating_estimate": {
+        "display": "약 89.5점",
+        "min": 89.3,
+        "max": 89.7,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "시리즈 부활의 정점. 16년 숙성의 깊이, 미네랄리티, 버터리한 질감과 시트러스·살구 풍미의 밸런스가 압도적이라는 평.",
+      "needs_verification": [
+        "캐스크 구성(버번 80%·셰리 20% vs 버번 100% 표기 혼선 여부 최종 확인 권장)",
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 2,
+      "rank_10yr": 3,
+      "rank_5yr": null,
+      "bottling_year": 2017,
+      "release_period": "2017",
+      "age_years": 11,
+      "abv": 53.1,
+      "bottle_count": 9000,
+      "barley": {
+        "variety": "Bere",
+        "farm": "Aros"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 100
+        }
+      ],
+      "cask_summary_ko": "버번 100%",
+      "whiskybase_rating_estimate": {
+        "display": "88.5~89점대",
+        "min": 88.5,
+        "max": 89.2,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "가장 '로컬발리다운' 버번 스뱅. 캐스크 간섭을 줄여 베어 보리 특유의 고소한 몰트감과 신선한 과실(키위·멜론·시트러스), 미네랄을 가장 잘 살림.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 3,
+      "rank_10yr": 5,
+      "rank_5yr": null,
+      "bottling_year": 2018,
+      "release_period": "2018",
+      "age_years": 10,
+      "abv": 57.3,
+      "bottle_count": 9000,
+      "barley": {
+        "variety": "Belgravia",
+        "farm": "West Backs"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 70
+        },
+        {
+          "type": "Sherry",
+          "percentage": 30
+        }
+      ],
+      "cask_summary_ko": "버번 70% · 셰리 30%",
+      "whiskybase_rating_estimate": {
+        "display": "88.5점대",
+        "min": 88.3,
+        "max": 88.7,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "버터 캔디 같은 달콤함과 짠맛, 피트, 디젤 오일 뉘앙스가 선명하게 살아있는 정석적인 캠벨타운 스타일.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 4,
+      "rank_10yr": 7,
+      "rank_5yr": null,
+      "bottling_year": 2019,
+      "release_period": "2019",
+      "age_years": 9,
+      "abv": 57.7,
+      "bottle_count": 9700,
+      "barley": {
+        "variety": "Optic",
+        "farm": "High Cattadale"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 80
+        },
+        {
+          "type": "Sherry",
+          "percentage": 20
+        }
+      ],
+      "cask_summary_ko": "버번 80% · 셰리 20%",
+      "whiskybase_rating_estimate": {
+        "display": "88점대",
+        "min": 88,
+        "max": 88.5,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "셰리 비중이 낮아 풀내음, 꿀, 서양배, 팜(Farmy)한 캐릭터가 강하게 드러나며 블라인드 테이스팅에서 의외의 고평가를 자주 받음.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 5,
+      "rank_10yr": 8,
+      "rank_5yr": null,
+      "bottling_year": 2019,
+      "release_period": "2019/20",
+      "age_years": 10,
+      "abv": 56.2,
+      "bottle_count": 9000,
+      "barley": {
+        "variety": "Optic",
+        "farm": "High Cattadale"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 77
+        },
+        {
+          "type": "Sherry",
+          "percentage": 20
+        },
+        {
+          "type": "Port",
+          "percentage": 3
+        }
+      ],
+      "cask_summary_ko": "버번 77% · 셰리 20% · 포트 3%",
+      "whiskybase_rating_estimate": {
+        "display": "88점대",
+        "min": 88,
+        "max": 88.4,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "소량의 포트 캐스크가 붉은 과실 뉘앙스를 더해주며 밸런스가 준수하나, 앞선 16년·11년에 비해서는 임팩트가 다소 무난하다는 평가.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 6,
+      "rank_10yr": 4,
+      "rank_5yr": null,
+      "bottling_year": 2020,
+      "release_period": "2020/21",
+      "age_years": 10,
+      "abv": 55.6,
+      "bottle_count": 8500,
+      "barley": {
+        "variety": "Belgravia",
+        "farm": "Glencraigs"
+      },
+      "casks": [
+        {
+          "type": "Sherry",
+          "percentage": 100
+        }
+      ],
+      "cask_summary_ko": "셰리 100%",
+      "whiskybase_rating_estimate": {
+        "display": "88.5~89점대",
+        "min": 88.5,
+        "max": 89.2,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "역대급 화제성과 호불호. 짙은 올로로소 셰리 풍미와 고숙성 같은 무게감으로 리셀가가 폭등했으나, 로컬발리 본연의 색깔이 셰리에 가려졌다는 평도 공존.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 7,
+      "rank_10yr": 10,
+      "rank_5yr": 4,
+      "bottling_year": 2021,
+      "release_period": "2021/22",
+      "age_years": 10,
+      "abv": 51.6,
+      "bottle_count": 15000,
+      "barley": {
+        "variety": "Belgravia",
+        "farm": "Glencraigs"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 100
+        }
+      ],
+      "cask_summary_ko": "버번 100%",
+      "whiskybase_rating_estimate": {
+        "display": "87.5점대",
+        "min": 87.3,
+        "max": 87.8,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "복숭아·파인애플·망고 등 열대과일 에스테르와 깔끔한 스피릿 캐릭터가 돋보이지만, 도수가 51.6%로 낮고 이전 배치들보다 다소 얌전하다는 평가.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 8,
+      "rank_10yr": 9,
+      "rank_5yr": 3,
+      "bottling_year": 2022,
+      "release_period": "2022/23",
+      "age_years": 11,
+      "abv": 55.1,
+      "bottle_count": 15000,
+      "barley": {
+        "variety": "Belgravia",
+        "farm": "Glencraigs"
+      },
+      "casks": [
+        {
+          "type": "Sherry",
+          "percentage": 55
+        },
+        {
+          "type": "Bourbon",
+          "percentage": 35
+        },
+        {
+          "type": "Rum",
+          "percentage": 10
+        }
+      ],
+      "cask_summary_ko": "셰리 55% · 버번 35% · 럼 10%",
+      "whiskybase_rating_estimate": {
+        "display": "87.5~88점대",
+        "min": 87.5,
+        "max": 88.2,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "럼 캐스크 특유의 흑설탕·견과류 풍미와 캠벨타운의 짭짤하고 인더스트리얼한 피니시가 흥미로우나, 15,000병 대량 생산과 함께 개성이 다소 분산됐다는 평.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 9,
+      "rank_10yr": 2,
+      "rank_5yr": 1,
+      "bottling_year": 2023,
+      "release_period": "2023/24",
+      "age_years": 13,
+      "abv": 54.1,
+      "bottle_count": 8400,
+      "barley": {
+        "variety": "Belgravia",
+        "farm": "Glencraigs"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 60
+        },
+        {
+          "type": "Sherry",
+          "percentage": 40
+        }
+      ],
+      "cask_summary_ko": "버번 60% · 셰리 40%",
+      "whiskybase_rating_estimate": {
+        "display": "89점대 초중반",
+        "min": 89,
+        "max": 89.5,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "최근 5년 내 최고작. 클라이넬리쉬를 연상시키는 왁시함, 오렌지 필, 롱로우급 스모키함이 완벽하게 조화되어 주요 리뷰어로부터 극찬을 받음.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 10,
+      "rank_10yr": 11,
+      "rank_5yr": 5,
+      "bottling_year": 2024,
+      "release_period": "2024/25",
+      "age_years": 8,
+      "abv": 58.1,
+      "bottle_count": 13500,
+      "barley": {
+        "variety": "Bere",
+        "farm": "High Ranachan"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 50
+        },
+        {
+          "type": "Sherry",
+          "percentage": 50
+        }
+      ],
+      "cask_summary_ko": "버번 50% · 셰리 50%",
+      "whiskybase_rating_estimate": {
+        "display": "86.5~87.5점대",
+        "min": 86.5,
+        "max": 87.5,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "가장 도전적이고 거친 배치. 8년이라는 짧은 숙성 탓에 스파이스, 강한 피트, 약간의 황(성냥갑) 노트가 두드러져 호불호가 가장 크게 갈림.",
+      "needs_verification": [
+        "최신 Whiskybase 실시간 평점"
+      ]
+    },
+    {
+      "release_number": 11,
+      "rank_10yr": 6,
+      "rank_5yr": 2,
+      "bottling_year": 2025,
+      "release_period": "2025/26",
+      "age_years": 10,
+      "abv": 55.2,
+      "bottle_count": 8000,
+      "barley": {
+        "variety": "Bere",
+        "farm": "Clochkiel"
+      },
+      "casks": [
+        {
+          "type": "Bourbon",
+          "percentage": 60
+        },
+        {
+          "type": "Sherry",
+          "percentage": 40
+        }
+      ],
+      "cask_summary_ko": "버번 60% · 셰리 40%",
+      "whiskybase_rating_estimate": {
+        "display": "88~88.5점대",
+        "min": 88,
+        "max": 88.5,
+        "is_live_verified": false
+      },
+      "review_summary_ko": "직전 8년의 아쉬움을 씻은 최신작. 높은 도수에도 부드러운 질감, 복숭아·천도복숭아 같은 핵과류와 미네랄·훈연 피트가 잘 어우러져 호평.",
+      "needs_verification": [
+        "최신 릴리즈 생산량(8,000병) 및 최신 Whiskybase 실시간 평점"
+      ]
+    }
+  ]
+}

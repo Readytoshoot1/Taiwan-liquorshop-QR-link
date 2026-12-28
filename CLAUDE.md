@@ -21,6 +21,10 @@
 `README.md`의 "작업 요청 패턴"을 따른다.
 매장 설명(안내 문구)은 `Linkshop_information.md`에서 매장 제목(`지역 가게이름`) 아래 들여쓴 `비고: 내용` 줄로만 관리한다 (여러 줄 가능, 줄을 지우면 설명도 사라짐). `link_overrides.json`에는 적지 않는다. 고친 뒤 `python generate_manifest.py`를 실행하고, "비고를 붙일 매장을 찾지 못함" 경고가 나오면 사용자에게 알린다. 이 파일은 git에 올리지 않는 로컬 파일이다.
 
+## 정책 D: 위스키 정보 탭
+
+사용자가 `whiskey_information/`에 JSON을 추가·수정하고 "올려줘"라고 하면 `python build_whiskey_index.py`를 실행하고(JSON 문법 오류·`releases` 누락 경고를 사용자에게 알림), 탭에서 새 항목이 보이는지 확인한 뒤 commit/push한다. 필드 설명은 `README.md`의 "위스키 정보" 절을 따른다. 평점이 추정값이면 `is_live_verified`를 임의로 `true`로 바꾸지 않는다.
+
 ## 정책 B: 매장 사진 반영 (반복 작업)
 
 사용자가 "Shop_photos에 사진 넣었어"라고 하면 아래 순서로 처리한다.

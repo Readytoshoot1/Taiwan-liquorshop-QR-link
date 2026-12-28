@@ -19,6 +19,7 @@
   <button class="main-tab" data-target="unionpay">유니온페이 할인</button>
   <button class="main-tab" data-target="taxcalc">세금 계산기</button>
   <button class="main-tab" data-target="whisky">위스키 가격표</button>
+  <button class="main-tab" data-target="whiskey">위스키 정보</button>
 </nav>
 
 <section class="panel" id="qr">
@@ -139,6 +140,26 @@
   ></iframe>
 </section>
 
+<section class="panel" id="whiskey" hidden>
+  <nav class="tabs" id="wkSeriesTabs" hidden></nav>
+  <div class="wk-head" id="wkHead"></div>
+  <div class="wk-toolbar">
+    <select id="wkSort" class="select-input" aria-label="정렬">
+      <option value="release">배치 순서</option>
+      <option value="latest">최신순</option>
+      <option value="rating">평점 높은 순</option>
+      <option value="rank">10년급 랭킹순</option>
+    </select>
+    <div class="wk-view" id="wkView">
+      <button type="button" class="active" data-view="card">카드</button>
+      <button type="button" data-view="table">표</button>
+    </div>
+  </div>
+  <div class="wk-list" id="wkList"></div>
+  <p class="empty" id="wkEmpty" hidden>등록된 위스키 정보가 없습니다.</p>
+</section>
+
+
 <div class="modal" id="modal" hidden>
   <button class="modal-close" id="modalClose" aria-label="닫기">&times;</button>
   <figure class="modal-content">
@@ -190,6 +211,7 @@
 <script src="script.js"></script>
 <script src="travel.js"></script>
 <script src="tax-calculator.js"></script>
+<script src="whiskey.js"></script>
 <script data-goatcounter="https://abc12341.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

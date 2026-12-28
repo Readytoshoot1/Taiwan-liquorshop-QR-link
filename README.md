@@ -10,13 +10,14 @@
 
 ## 페이지 구성
 
-상단 탭 5개로 나뉘어 있다.
+상단 탭 6개로 나뉘어 있다.
 
 1. **주류상점 QR** — 대만/일본 등 주류상점의 QR코드 이미지를 지역별로 모아 보여준다. 카드를 누르면 확대되고, QR 안의 링크(LINE, Instagram, 지도, 유튜브 리뷰 등)를 바로 열 수 있다. 가게 이름/지역/비고 검색(예: 카드, 분할)과 지역 탭 필터를 지원한다. 검색창 아래에 최근 검색어(최대 8개)가 뜨며 브라우저(`localStorage`)에만 저장된다. 여행 정보 검색도 같다.
 2. **여행 정보** — `travel_places.json`의 해외 호텔·음식점 장소를 보여준다. 분류 탭, 검색, 최신순/오래된순/이름순 정렬, "검토 필요만" 필터를 지원한다. (국내 정보와 관광지는 사용자 요청으로 제외했다.)
 3. **유니온페이 할인** — 유니온페이 할인 정보 페이지를 탭 안에 iframe으로 불러온다. 페이지가 안 보이면 "새 창에서 열기" 버튼을 사용한다.
 4. **세금 계산기** (`tax-calculator.js`) — 해외(USD/GBP/EUR/JPY)에서 위스키를 구매해 DHL로 대만·일본·한국에 보낼 때 드는 세금 + DHL 수수료를 계산한다. 위스키를 여러 병 담으면 국가별 세금·간이통관/정식통관 구분·통관 경고(5L/10L 한도 등)를 자동으로 보여준다. 환율은 `open.er-api.com`에서 자동으로 불러오고, 필요하면 직접 수정할 수 있다. 입력값은 `localStorage`에 저장된다.
 5. **위스키 가격표** (`whisky/index.html` + `whisky/data.json`) — 대만 주류상점 22곳, 위스키 5,997병의 가격·WhiskyBase(WB) 점수 등을 조회하는 별도 서브 페이지를 iframe으로 띄운다. `data.json`이 8MB대로 커서 로딩이 느릴 수 있다. 이 탭의 생성 스크립트/파이프라인은 이 저장소에 없고(다른 작업에서 만들어진 결과물을 그대로 올린 것), 내부 구조를 깊이 알아야 하면 `whisky/index.html`을 직접 열어서 확인해야 한다. `Whisky_compact/whisky_compact_20261104.xlsx`는 아마 그 원본 엑셀로 보이는 로컬 파일이며, git에는 올리지 않았고 사이트에서 쓰지도 않는다.
+6. **위스키 정보** (`whiskey.js`, 데이터는 `whiskey_information/*.json`) — 관심 위스키 시리즈의 배치별 정보와 히스토리를 카드/표로 보여준다. 정렬(배치 순서·최신순·평점순·10년급 랭킹순), 캐스크 비율 막대, 확인 필요 항목 표시를 지원한다. 시리즈가 2개 이상이면 위쪽에 시리즈 탭이 생긴다.
 
 ## 매장 사진 갤러리
 
@@ -37,7 +38,7 @@
 
 | 파일/폴더 | 설명 |
 | --- | --- |
-| `index.html` | 페이지 뼈대 (상단 탭 5개, 각 탭 영역, 확대 모달) |
+| `index.html` | 페이지 뼈대 (상단 탭 6개, 각 탭 영역, 확대 모달) |
 | `style.css` | 전체 스타일 (밝은/어두운 테마 자동 전환) |
 | `script.js` | 상단 탭 전환, QR 카드/검색/지역 필터, 확대 모달 |
 | `travel.js` | 여행 정보 탭 (분류, 검색, 정렬, 필터) |
@@ -49,6 +50,8 @@
 | `generate_manifest.py` | `images/`를 읽어 QR 링크를 디코딩하고 `manifest.json`을 만드는 스크립트 |
 | `travel_places.json` | 여행 장소 데이터 (여행 정보 탭의 원본) |
 | `whisky/` | 위스키 가격표 탭 (`index.html` + `data.json`) |
+| `whiskey_information/` | 위스키 정보 탭 데이터 (시리즈별 JSON + 자동 생성되는 `index.json`) |
+| `whiskey.js`, `build_whiskey_index.py` | 위스키 정보 탭 화면 / JSON 목록(`index.json`) 생성 스크립트 |
 | `Require.md` | 최초 프로젝트 요구사항 원본 (참고용, 사이트에는 안 쓰임) |
 | `GoogleMap.txt`, `Linkshop_information.md` | 사용자가 매장 추가 요청 시 붙여넣는 원본 메모 (구글맵/유튜브 리뷰 링크 모음). git에는 올리지 않는 로컬 작업 파일 |
 | `tax_calculator.md` | 세금 계산기 최초 설계 스펙 원본 (참고용) |
@@ -147,6 +150,15 @@
 - 할인쿠폰(%)은 상품가에만 적용하고 배송비에는 적용하지 않는다. 세금·면세 판단·최종 총비용 모두 할인 후 상품가 기준.
 - DHL 수수료는 국가별 기본요금과 "대납 세금의 2%" 중 큰 값.
 - 계산식은 사용자가 준 스펙(`tax_calculator.md`)을 바탕으로 하되 한국·일본의 소액면세와 일본 과세가격은 세관 안내에 맞게 보완한 것이며, 실제 세율·통관 기준은 수시로 바뀔 수 있으니 **법적 확정 자료가 아니라 참고용**이라는 점을 변경할 때도 유지할 것.
+
+## 위스키 정보: whiskey_information/ 편집하는 법
+
+시리즈 하나가 JSON 파일 하나다. 새 시리즈는 `whiskey_information/`에 JSON을 추가하고 `python build_whiskey_index.py`를 실행하면 탭에 나타난다 (`index.json`은 자동 생성, 직접 고치지 않는다). 기존 시리즈에 배치를 추가할 때는 `releases` 배열에 항목을 더하고 `last_updated`를 갱신한다.
+
+- 시리즈 필수: `series`(영문명), `releases`(배열). 선택: `series_ko`, `distillery`, `region`, `last_updated`, `data_disclaimer`, **`history_ko`**(시리즈 히스토리 문장 배열 또는 문자열)
+- 배치 항목에서 쓰는 필드: `release_number`, `release_period`, `bottling_year`, `age_years`, `abv`, `bottle_count`, `barley{variety,farm}`, `casks[{type,percentage}]`(없으면 `cask_summary_ko` 문자열), `whiskybase_rating_estimate{display,min,max,is_live_verified}`, `rank_10yr`, `rank_5yr`, `review_summary_ko`, `needs_verification[]`, 그리고 **`note_ko`**(배치별 메모). 없는 필드는 화면에서 그냥 생략된다.
+- 캐스크 색은 `type`에 Bourbon/Sherry/Port/Rum이 들어 있으면 자동으로 정해진다.
+- 평점이 `is_live_verified: false`이면 "추정" 표시가 붙는다. 실제 WB 점수로 확인하면 `true`로 바꾼다.
 
 ## 유니온페이 할인 정보
 
