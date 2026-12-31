@@ -158,7 +158,63 @@
     };
   }
 
+  // (5) series_info + releases[] (스프링뱅크 셰리 우드처럼 캐스크별 숙성 연수가 있는 시리즈)
+  function normalizeSeriesInfo(d) {
+    const m = d.series_info;
+    const spec = m.common_specs || {};
+    const flags = [spec.natural_color ? "착색 없음" : null, spec.non_chill_filtered ? "비냉각여과" : null].filter(Boolean);
+    return {
+      title: m.name_ko || m.name_en,
+      tabLabel: m.tab_label || m.name_ko || m.name_en,
+      subtitle: m.name_ko ? m.name_en : "",
+      chips: [
+        ["증류소", m.distillery],
+        ["지역", m.region],
+        ["숙성", spec.age ? `${spec.age}년` : null],
+        ["기간", m.release_span],
+        ["배치", `${d.releases.length}개`],
+        ["용량", spec.volume_ml ? `${spec.volume_ml}ml` : null],
+        ["특징", flags.join(" · ") || null],
+      ],
+      history: m.concept ? [m.concept] : [],
+      images: Array.isArray(m.images) ? m.images : [],
+      disclaimers: [],
+      eras: [],
+      items: d.releases.map((r) => {
+        const mat = r.maturation || {};
+        const wb = r.whiskybase || {};
+        const total = (mat.bourbon_years || 0) + (mat.sherry_years || 0);
+        const casks = total
+          ? [["Bourbon", mat.bourbon_years, "버번"], ["Sherry", mat.sherry_years, r.cask_type || "셰리"]]
+              .filter((c) => c[1])
+              .map(([type, years, name]) => ({ type, percentage: (years / total) * 100, label: `${name} ${years}년` }))
+          : null;
+        return {
+          number: `${r.order}. ${r.cask_type}`,
+          order: r.order,
+          title: `${r.order}. ${r.name_ko || r.name_en}`,
+          nameEn: r.name_en,
+          period: r.bottling_date || r.release_year,
+          bottlingYear: r.release_year,
+          bottlingMonth: r.bottling_date,
+          age: spec.age,
+          abv: r.abv || spec.abv,
+          bottles: r.bottles_worldwide,
+          casks,
+          caskSummary: mat.summary || r.cask_type,
+          rating: typeof wb.rating === "number"
+            ? { display: `${wb.rating}점`, min: wb.rating, max: wb.rating, tag: wb.note || (wb.votes ? `${wb.votes}표` : "") }
+            : null,
+          summary: r.tasting_notes?.summary,
+          keywords: r.tasting_notes?.keywords || [],
+          highlights: r.flavor_profile ? [r.flavor_profile] : [],
+        };
+      }),
+    };
+  }
+
   function normalize(d) {
+    if (d.series_info && Array.isArray(d.releases)) return normalizeSeriesInfo(d);
     if (Array.isArray(d.generations) && Array.isArray(d.identification_flow)) return normalizeGuide(d);
     if (d.meta && Array.isArray(d.releases)) return normalizeMeta(d);
     if (Array.isArray(d.releases)) {
@@ -253,6 +309,7 @@
     ["port", "포트"],
     ["rum", "럼"],
     ["burgundy", "버건디", "부르고뉴"],
+    ["px", "pedro ximénez", "페드로 히메네즈", "페드로 히메네스"],
   ];
 
   function searchKey(text) {
@@ -278,7 +335,7 @@
       // port가 support 같은 낱말에 걸리지 않도록 영문은 낱말 단위로 확인한다
       const raw = out.join(" ").toLowerCase();
       const hit = group.some((w) => (/^[a-z]+$/.test(w) ? new RegExp(`\\b${w}\\b`).test(raw) : raw.includes(w)));
-      if (hit) text += "|" + group.join("|");
+      if (hit) text += "|" + group.map(searchKey).join("|");
     });
     return text;
   }
@@ -349,11 +406,12 @@
       const pct = Number(c.percentage) || 0;
       const seg = el("span", "wk-cask-seg " + caskClass(c.type));
       seg.style.width = pct + "%";
-      seg.title = `${c.type} ${pct}%`;
+      const label = c.label || `${c.type} ${pct}%`;
+      seg.title = label;
       bar.appendChild(seg);
       const item = el("span", "wk-cask-item");
       item.appendChild(el("i", "wk-cask-dot " + caskClass(c.type)));
-      item.appendChild(document.createTextNode(`${c.type} ${pct}%`));
+      item.appendChild(document.createTextNode(label));
       legend.appendChild(item);
     });
     if (estimated) legend.appendChild(el("span", "wk-tag", "비율 추정"));
@@ -443,6 +501,12 @@
       card.appendChild(p);
     }
 
+    if (r.keywords?.length) {
+      const p = el("p", "wk-line");
+      p.appendChild(el("span", "wk-line-label", "키워드"));
+      p.appendChild(el("span", "wk-keywords", r.keywords.join(" · ")));
+      card.appendChild(p);
+    }
     if (r.summary) card.appendChild(el("p", "wk-review", r.summary));
     if (r.note) card.appendChild(el("p", "wk-note", r.note));
 
@@ -705,6 +769,21 @@
       s.history.forEach((t) => d.appendChild(el("p", null, t)));
       headEl.appendChild(d);
     }
+    (s.images || []).forEach((img) => {
+      const fig = el("figure", "wk-figure");
+      const a = el("a");
+      a.href = "whiskey_information/" + encodeURIComponent(img.file);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.title = "눌러서 크게 보기";
+      const pic = el("img");
+      pic.src = a.href;
+      pic.alt = img.caption_ko || s.title;
+      a.appendChild(pic);
+      fig.appendChild(a);
+      if (img.caption_ko) fig.appendChild(el("figcaption", null, img.caption_ko));
+      headEl.appendChild(fig);
+    });
     (s.sections || []).forEach((sec) => {
       const d = el("details", "wk-history");
       d.appendChild(el("summary", null, sec.title));

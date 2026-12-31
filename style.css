@@ -1616,9 +1616,9 @@ body.no-scroll {
   /* 고정된 첫 열이 긴 이름 때문에 화면을 가리지 않게 한다 */
   .wk-table th:first-child,
   .wk-table td:first-child {
-    width: 5.5rem;
-    min-width: 5.5rem;
-    max-width: 5.5rem;
+    width: 6.6rem;
+    min-width: 6.6rem;
+    max-width: 6.6rem;
     white-space: normal;
     overflow-wrap: anywhere;
     line-height: 1.35;
@@ -1650,4 +1650,28 @@ body.no-scroll {
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
+}
+
+/* ---- 위스키 정보: 시리즈 이미지 / 키워드 ---- */
+.wk-figure {
+  max-width: 600px;
+  margin: 0.8rem auto 0;
+}
+
+.wk-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.wk-figure figcaption {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.wk-keywords {
+  flex: 1;
+  min-width: 0;
 }

@@ -1,0 +1,146 @@
+{
+  "series_info": {
+    "name_ko": "스프링뱅크 10년 셰리 우드 시리즈",
+    "name_en": "Springbank 10 Year Old Sherry Wood Series",
+    "distillery": "Springbank",
+    "region": "Campbeltown, Scotland",
+    "release_span": "2022-2026",
+    "total_releases": 5,
+    "common_specs": {
+      "age": 10,
+      "abv": 55.0,
+      "volume_ml": 700,
+      "non_chill_filtered": true,
+      "natural_color": true
+    },
+    "concept": "올로로소(Oloroso)를 의도적으로 제외하고 5가지 서로 다른 셰리 캐스크의 개성을 탐구한 5부작 한정판. 매년 버번 캐스크 숙성 기간을 1년씩 줄이고 셰리 캐스크 숙성 기간을 1년씩 늘렸으며(7+3년 → 3+7년), 풍미는 가장 달콤한 PX에서 가장 드라이하고 짭짤한 만자니야로 이동한다.",
+    "images": [
+      {
+        "file": "springbank-sherry-wood-series-maturation-timeline-2.jpg",
+        "caption_ko": "셰리 우드 시리즈 숙성 타임라인: 2012~2016년 스톡, 매년 버번 1년 감소·셰리 1년 증가"
+      }
+    ]
+  },
+  "releases": [
+    {
+      "order": 1,
+      "release_year": 2022,
+      "bottling_date": "2022-10-07",
+      "name_ko": "스프링뱅크 10년 페드로 히메네즈(PX) 캐스크",
+      "name_en": "Springbank 10yo Pedro Ximénez Cask Matured",
+      "cask_type": "Pedro Ximénez (PX)",
+      "abv": 55.0,
+      "bottles_worldwide": 10800,
+      "whiskybase": {
+        "wb_id": "WB215605",
+        "rating": 88.27,
+        "votes": 691
+      },
+      "maturation": {
+        "bourbon_years": 7,
+        "sherry_years": 3,
+        "summary": "리필 버번 7년 + 프레시 PX 셰리 3년"
+      },
+      "flavor_profile": "스위트 & 리치 (셰리 폭탄 스타일)",
+      "tasting_notes": {
+        "keywords": ["대추야자 시럽", "건포도", "콜라 캔디", "시나몬", "오일리함"],
+        "summary": "대추야자 시럽, 건포도, 콜라 캔디, 시나몬 등 묵직한 단맛과 스파이스가 스프링뱅크 특유의 오일리함 및 던니지(습한 창고) 노트와 결합된 스타일."
+      }
+    },
+    {
+      "order": 2,
+      "release_year": 2023,
+      "bottling_date": "2023-09-11",
+      "name_ko": "스프링뱅크 10년 팔로 코르타도 캐스크",
+      "name_en": "Springbank 10yo Palo Cortado Cask Matured",
+      "cask_type": "Palo Cortado",
+      "abv": 55.0,
+      "bottles_worldwide": 10200,
+      "whiskybase": {
+        "rating": 88.33
+      },
+      "maturation": {
+        "bourbon_years": 6,
+        "sherry_years": 4,
+        "summary": "리필 버번 6년 + 스패니시 오크 팔로 코르타도 혹스헤드 4년"
+      },
+      "flavor_profile": "밸런스 & 너티 (단맛·산미·고소함의 조화)",
+      "tasting_notes": {
+        "keywords": ["붉은 과일", "밀크 초콜릿", "누가", "견과류", "오렌지 오일"],
+        "summary": "붉은 과일, 밀크 초콜릿, 누가, 견과류, 오렌지 오일 등 달콤함과 산미, 고소함이 균형 잡힌 복합적인 풍미."
+      }
+    },
+    {
+      "order": 3,
+      "release_year": 2024,
+      "bottling_date": "2024",
+      "name_ko": "스프링뱅크 10년 아몬티야도 캐스크",
+      "name_en": "Springbank 10yo Amontillado Cask Matured",
+      "cask_type": "Amontillado",
+      "abv": 55.0,
+      "bottles_worldwide": 9900,
+      "whiskybase": {
+        "rating": 87.82,
+        "votes": 497
+      },
+      "maturation": {
+        "bourbon_years": 5,
+        "sherry_years": 5,
+        "summary": "리필 버번 5년 + 아몬티야도 셰리 5년"
+      },
+      "flavor_profile": "미디엄 드라이 & 얼씨 (셰리 비중 절반 도달)",
+      "tasting_notes": {
+        "keywords": ["아몬드", "꿀", "담뱃잎", "가죽", "시트러스 껍질", "해안가 미네랄"],
+        "summary": "처음으로 셰리 숙성 비중이 절반에 도달한 릴리즈. 아몬드, 꿀, 담뱃잎, 가죽, 쌉쌀한 시트러스 껍질과 해안가 미네랄 노트가 두드러짐."
+      }
+    },
+    {
+      "order": 4,
+      "release_year": 2025,
+      "bottling_date": "2025",
+      "name_ko": "스프링뱅크 10년 피노 캐스크",
+      "name_en": "Springbank 10yo Fino Cask Matured",
+      "cask_type": "Fino",
+      "abv": 55.0,
+      "bottles_worldwide": 11400,
+      "whiskybase": {
+        "rating": 88.37,
+        "votes": 379
+      },
+      "maturation": {
+        "bourbon_years": 4,
+        "sherry_years": 6,
+        "summary": "리필 버번 4년 + 아메리칸 오크 프레시 피노 6년"
+      },
+      "flavor_profile": "크리스피 & 솔티 (신선한 산미와 염도)",
+      "tasting_notes": {
+        "keywords": ["청포도", "프로세코", "솔티드 카라멜", "화이트 페퍼", "해풍"],
+        "summary": "스파클링 와인(프로세코)을 연상시키는 청포도와 산뜻한 산미, 솔티드 카라멜, 화이트 페퍼 등 신선하고 짭짤한 캐릭터가 강조됨."
+      }
+    },
+    {
+      "order": 5,
+      "release_year": 2026,
+      "bottling_date": "2026-09-02",
+      "name_ko": "스프링뱅크 10년 만자니야 캐스크",
+      "name_en": "Springbank 10yo Manzanilla Cask Matured",
+      "cask_type": "Manzanilla",
+      "abv": 55.0,
+      "bottles_worldwide": 10200,
+      "whiskybase": {
+        "rating": 88.5,
+        "note": "출시 초기 집계 기준"
+      },
+      "maturation": {
+        "bourbon_years": 3,
+        "sherry_years": 7,
+        "summary": "리필 버번 3년 + 아메리칸 오크 프레시 만자니야 7년"
+      },
+      "flavor_profile": "엑스트라 드라이 & 살라인 (시리즈 최종작)",
+      "tasting_notes": {
+        "keywords": ["드라이함", "해안 염도(Saline)", "미네랄", "섬세한 피트"],
+        "summary": "가장 짧은 버번 숙성과 가장 긴 셰리 숙성을 거쳐 섬세하고 드라이한 염도(Saline)로 5부작의 대미를 장식하는 최종 에디션."
+      }
+    }
+  ]
+}
