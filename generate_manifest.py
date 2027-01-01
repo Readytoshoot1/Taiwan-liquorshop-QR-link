@@ -9,6 +9,7 @@ git add / commit / push 해주세요.
 필요 패키지: pip install opencv-python-headless pyzbar pillow numpy
 """
 import json
+import re
 from pathlib import Path
 
 import cv2
@@ -99,8 +100,8 @@ def load_notes() -> dict:
         if not line.strip():
             continue
         if not line[0].isspace():
-            # 제목 줄: '지역 가게이름'
-            shop = squash(line.split(" ", 1)[-1])
+            # 제목 줄: '지역 가게이름' 또는 '지역_가게이름'
+            shop = squash(re.split(r"[ _]", line.strip(), maxsplit=1)[-1])
             continue
         key, _, value = line.strip().replace("：", ":").partition(":")
         if shop and key.strip() == "비고" and value.strip():
