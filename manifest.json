@@ -752,8 +752,8 @@
         "url": "https://line.me/ti/p/aVE-prN091"
       },
       {
-        "label": "안주남리뷰 (2611)",
-        "url": "https://youtu.be/r1APwqOsWYg?si=1KzWmqx6269a26-9"
+        "label": "안주남리뷰 (2612)",
+        "url": "https://youtu.be/DJhlOWln7XU?si=KhYfSYA2PvXquj-H"
       },
       {
         "label": "지도",
@@ -764,8 +764,12 @@
   {
     "region": "타이중",
     "name": "위륜양주(미촌점)",
-    "file": "images/타이중_위륜양주(미촌점).png",
+    "file": "images/타이중_위륜양주(미촌점).jpg",
     "links": [
+      {
+        "label": "LINE",
+        "url": "https://line.me/R/ti/p/3osXxo2tnN"
+      },
       {
         "label": "지도",
         "url": "https://maps.app.goo.gl/NtiJm6kNH7Wd9pQ16"
@@ -811,6 +815,25 @@
       {
         "label": "안주남리뷰 (2611)",
         "url": "https://youtu.be/eRxG9DEwAto?si=sdsuD0QRSwoFD9Qi"
+      }
+    ]
+  },
+  {
+    "region": "타이중",
+    "name": "주래부",
+    "file": "images/타이중_주래부.png",
+    "links": [
+      {
+        "label": "지도 (기존 매장)",
+        "url": "https://maps.app.goo.gl/cftx9zNo7tvHKhGZ8"
+      },
+      {
+        "label": "지도 (신규 매장)",
+        "url": "https://maps.app.goo.gl/UC78tzzwpPMkZ3Z98"
+      },
+      {
+        "label": "안주남리뷰 (2612)",
+        "url": "https://youtu.be/sox1BUccXGk?si=8S2O6Z-AJdSCcpDH"
       }
     ]
   },
