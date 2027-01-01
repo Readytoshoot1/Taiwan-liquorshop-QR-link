@@ -22,11 +22,14 @@ for path in sorted(folder.glob("*.json")):
     if isinstance(data.get("generations"), list) and isinstance(data.get("identification_flow"), list):
         items = [e for g in data["generations"] for e in g.get("taiwan_editions", [])]
         kind = "구분 가이드"
+    elif isinstance(data.get("events"), list):
+        items = data["events"]
+        kind = "행사 일정"
     else:
         items = data.get("releases") if isinstance(data.get("releases"), list) else data.get("batches")
         kind = "배치"
     if not isinstance(items, list):
-        print(f"'releases', 'batches' 또는 'generations'+'identification_flow' 목록이 없어 건너뜀: {path.name}")
+        print(f"'releases', 'batches', 'events' 또는 'generations'+'identification_flow' 목록이 없어 건너뜀: {path.name}")
         continue
     files.append(path.name)
     for img in meta.get("images") or []:

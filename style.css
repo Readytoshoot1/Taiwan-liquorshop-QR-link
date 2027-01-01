@@ -1675,3 +1675,33 @@ body.no-scroll {
   flex: 1;
   min-width: 0;
 }
+
+.wk-eval-done { background: #dcdcdc; color: #555; }
+
+.wk-event-local {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+.wk-event-link {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.wk-event-table th:first-child,
+.wk-event-table td:first-child {
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  width: 8rem;
+  min-width: 8rem;
+  max-width: 12rem;
+}
+
+.wk-event-note {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--accent);
+  font-size: 0.85em;
+}

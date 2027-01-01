@@ -213,7 +213,48 @@
     };
   }
 
+  // (6) metadata + events[] (연도별 행사 일정)
+  function normalizeEvents(d) {
+    const m = d.metadata || {};
+    const count = (status) => d.events.filter((e) => e.status === status).length;
+    return {
+      kind: "events",
+      title: m.title,
+      tabLabel: m.tab_label || m.title,
+      subtitle: "",
+      chips: [
+        ["행사", `${d.events.length}개`],
+        ["일정 확정", `${count("confirmed")}개`],
+        ["일정 미정", `${count("tentative")}개`],
+        ["업데이트", m.lastUpdated],
+      ],
+      history: [],
+      disclaimers: [],
+      sections: (d.tips || []).length
+        ? [{ title: "방문 팁", open: true, rows: d.tips.map((t) => [t.title, t.content]) }]
+        : [],
+      eras: [],
+      items: d.events.map((e) => ({
+        name: e.nameKo,
+        nameLocal: e.nameLocal,
+        date: e.dateDisplay,
+        endDate: e.endDate,
+        month: e.startDate ? `${Number(e.startDate.slice(5, 7))}월` : null,
+        statusText: e.status === "confirmed" ? "확정" : "일정 미정",
+        confirmed: e.status === "confirmed",
+        category: e.category,
+        focused: e.isWhiskyFocused,
+        city: e.city,
+        venue: e.venue,
+        summary: e.description,
+        url: /^https?:/.test(e.officialUrl || "") ? e.officialUrl : null,
+        note: e.note,
+      })),
+    };
+  }
+
   function normalize(d) {
+    if (Array.isArray(d.events)) return normalizeEvents(d);
     if (d.series_info && Array.isArray(d.releases)) return normalizeSeriesInfo(d);
     if (Array.isArray(d.generations) && Array.isArray(d.identification_flow)) return normalizeGuide(d);
     if (d.meta && Array.isArray(d.releases)) return normalizeMeta(d);
@@ -345,7 +386,8 @@
     const words = state.query.split(/\s+/).filter(Boolean).map(searchKey);
     if (!words.length) return true;
     r._text = r._text || indexItem(s, r);
-    return words.every((w) => r._text.includes(w));
+    // "1월"이 "11월"에 걸리지 않도록 숫자+월은 앞자리까지 확인한다
+    return words.every((w) => (/^\d+월$/.test(w) ? new RegExp(`(^|\\D)${w}`).test(r._text) : r._text.includes(w)));
   }
 
   function matchCount(s) {
@@ -727,6 +769,84 @@
     });
   }
 
+  // ---- 행사 일정 ----
+  // 끝난 행사는 대만 날짜 기준으로 "종료"라고 표시한다
+  function eventBadge(e) {
+    const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+    if (e.endDate && e.endDate < today) return el("span", "wk-eval wk-eval-done", "종료");
+    return el("span", "wk-eval " + (e.confirmed ? "wk-eval-good" : "wk-eval-warn"), e.statusText);
+  }
+
+  function eventLink(e) {
+    const a = el("a", "wk-event-link", "공식 사이트 ↗");
+    a.href = e.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  function buildEventCard(e) {
+    const card = el("article", "wk-card");
+    const top = el("div", "wk-card-top");
+    top.appendChild(el("h3", "wk-card-title", e.name));
+    top.appendChild(eventBadge(e));
+    card.appendChild(top);
+    if (e.nameLocal) card.appendChild(el("p", "wk-subtitle", e.nameLocal));
+    const hl = el("div", "wk-hls");
+    hl.appendChild(el("span", e.focused ? "wk-hl" : "wk-tag", e.category));
+    card.appendChild(hl);
+    [["일정", e.date], ["도시", e.city], ["장소", e.venue]].forEach(([label, value]) => {
+      if (!value) return;
+      const p = el("p", "wk-line");
+      p.appendChild(el("span", "wk-line-label", label));
+      p.appendChild(document.createTextNode(value));
+      card.appendChild(p);
+    });
+    if (e.summary) card.appendChild(el("p", "wk-review", e.summary));
+    if (e.note) card.appendChild(el("p", "wk-note", e.note));
+    if (e.url) card.appendChild(eventLink(e));
+    return card;
+  }
+
+  function buildEventTable(items) {
+    const wrap = el("div", "wk-table-wrap");
+    const table = el("table", "wk-table wk-event-table");
+    const head = el("tr");
+    ["일정", "행사", "상태", "구분", "도시", "장소", "설명", "링크"].forEach((c) => head.appendChild(el("th", null, c)));
+    table.appendChild(el("thead")).appendChild(head);
+    const body = el("tbody");
+    items.forEach((e) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", null, e.date));
+      const name = el("td", "wk-td-wrap");
+      name.appendChild(el("strong", null, e.name));
+      if (e.nameLocal) name.appendChild(el("span", "wk-event-local", e.nameLocal));
+      if (e.note) name.appendChild(el("span", "wk-event-note", "※ " + e.note));
+      tr.appendChild(name);
+      tr.appendChild(el("td")).appendChild(eventBadge(e));
+      tr.appendChild(el("td")).appendChild(el("span", e.focused ? "wk-hl" : null, e.category));
+      tr.appendChild(el("td", "wk-td-wrap wk-td-narrow", e.city));
+      tr.appendChild(el("td", "wk-td-wrap", e.venue));
+      tr.appendChild(el("td", "wk-td-wrap", e.summary || "-"));
+      const link = tr.appendChild(el("td", null, e.url ? null : "-"));
+      if (e.url) link.appendChild(eventLink(e));
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    wrap.appendChild(table);
+    return wrap;
+  }
+
+  function renderEvents(s) {
+    const items = s.items.filter((e) => matches(s, e));
+    const asTable = state.view === "table";
+    listEl.innerHTML = "";
+    listEl.className = asTable ? "wk-list wk-list-table" : "wk-list";
+    if (!items.length) return;
+    if (asTable) listEl.appendChild(buildEventTable(items));
+    else items.forEach((e) => listEl.appendChild(buildEventCard(e)));
+  }
+
   function renderSeriesTabs() {
     seriesTabsEl.innerHTML = "";
     seriesTabsEl.hidden = state.series.length <= 1;
@@ -786,6 +906,7 @@
     });
     (s.sections || []).forEach((sec) => {
       const d = el("details", "wk-history");
+      d.open = Boolean(sec.open);
       d.appendChild(el("summary", null, sec.title));
       sec.rows.forEach(([heading, text]) => {
         const row = el("p");
@@ -861,7 +982,11 @@
       emptyEl.textContent = emptyText;
     }
     renderHead(s);
-    sortEl.hidden = s.kind === "guide";
+    sortEl.hidden = s.kind === "guide" || s.kind === "events";
+    if (s.kind === "events") {
+      renderEvents(s);
+      return;
+    }
     if (s.kind === "guide") {
       renderGuide(s);
       return;
